@@ -1,0 +1,8 @@
+Meeting 1 24-09-2026 9am At Numerica N5 
+
+what is an agent 
+different types of agents 
+how they can communicate with each other 
+how can i develope it 
+what kind of llms i use 
+develope simple agent
