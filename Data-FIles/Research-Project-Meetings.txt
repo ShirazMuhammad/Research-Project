@@ -6,3 +6,8 @@ how they can communicate with each other
 how can i develope it 
 what kind of llms i use 
 develope simple agent
+
+
+
+what is a tool 
+what is the dynamically communication bw llm and agber 
