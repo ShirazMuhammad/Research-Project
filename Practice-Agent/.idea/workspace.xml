@@ -5,23 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7ab2921c-6b91-404c-8e2d-1f886192380d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Multiple_Agent/Multi.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Data-FIles/Research-Project-Meetings.txt" beforeDir="false" afterPath="$PROJECT_DIR$/../Data-FIles/Research-Project-Meetings.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/Practice-Agent.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/Practice-Agent.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/inspectionProfiles/profiles_settings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Practice3.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Practice_Agent2.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/simple_agent.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Weekly_Reports/Weekly_Report (3).pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Weekly_Reports/Weekly_Report1.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Weekly_Reports/Weekly_Report2.pdf" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Weekly_Reports/logo1.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Weekly_Reports/logo2.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Weekly_Reports/logo3.png" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/../Weekly_Reports/logo4.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
