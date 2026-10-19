@@ -1,0 +1,29 @@
+Meeting Three Upcoming Tasks  
+
+who define the assistant and how it work what the logic 
+i fthe agent have multiple tool what is the history hwo can llm know which function should be executed here  and whats the order 
+if what are multiple tool are sequenional or parallel 
+where short tewrn histoy is save 
+ehat i s a loop in the agent hwo do we understand the loop is agentic does the loop is running is this loop decide in multiple tools who dedide the number of step ijnloop and how we do do the limits of the loop ?
+
+
+
+example of multiple agent how they work or collaborate 
+
+
+
+
+
+CONCEPTS IN MULTIPLE AGENT SYSTEMS UNDERSTANDING  HOW THESE CONCPET IMPLEMENT IN ENGINEERING PERCPECTIVE WHAT ARE THE ROLE OF THESE IN MULTI AGENT 
+
+Agent Specialization
+communication protocols 
+task delegation
+validation
+
+these arew the four parts of the engineering
+
+google sheet ,  add is it simple or multi AGENT AND SECOND COLOMS : 
+
+
+history is the lists of the dictionaries in python.
