@@ -5,8 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7ab2921c-6b91-404c-8e2d-1f886192380d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/Multiple_Agent/Multi agent calculator.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Multiple_Agent/weather MAS.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Multiple_Agent/mini.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/db.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/slack-ai-agent.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -17,6 +20,7 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="JavaScript File" />
         <option value="Python Script" />
       </list>
     </option>
@@ -43,6 +47,7 @@
     &quot;Python.Multi.executor&quot;: &quot;Run&quot;,
     &quot;Python.Practice3.executor&quot;: &quot;Run&quot;,
     &quot;Python.Practice_Agent2.executor&quot;: &quot;Run&quot;,
+    &quot;Python.mini.executor&quot;: &quot;Run&quot;,
     &quot;Python.simple_agent.executor&quot;: &quot;Run&quot;,
     &quot;Python.test_agent.executor&quot;: &quot;Run&quot;,
     &quot;Python.weather MAS.executor&quot;: &quot;Run&quot;,
@@ -52,11 +57,19 @@
     &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
     &quot;last_opened_file_path&quot;: &quot;D:/Research-Project/Practice-Agent&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.fileTypes&quot;
   }
 }</component>
-  <component name="RunManager" selected="Python.weather MAS">
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="D:\Research-Project\Practice-Agent" />
+    </key>
+  </component>
+  <component name="RunManager" selected="Python.Multi agent calculator">
     <configuration name="Multi agent calculator" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
       <module name="Practice-Agent" />
       <option name="ENV_FILES" value="" />
