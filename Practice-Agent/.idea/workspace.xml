@@ -5,12 +5,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="7ab2921c-6b91-404c-8e2d-1f886192380d" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.env" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Multiple_Agent/mini.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/db.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/index.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/slack-ai-agent.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Papers/Agent Trajectories1.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Papers/New Peper/18_PrivacyMAS_A_Privacy_Preser.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Papers/New Peper/2512.08104v3.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Papers/New Peper/AI Magazine - 2026 - Mahmud - Privacy‐preserving multi‐agent systems for human‐centred inclusive healthcare AI.pdf" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Papers/New Peper/s10846-024-02161-9.pdf" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
