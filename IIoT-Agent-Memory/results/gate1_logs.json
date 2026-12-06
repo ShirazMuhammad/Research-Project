@@ -1,0 +1,110 @@
+[
+  {
+    "fault_id": "fault_01",
+    "model": "qwen3:8b",
+    "alert": "Pump-01 triggered a high-temperature alarm on Line A.",
+    "submitted": {
+      "device": "Pump-01",
+      "root_cause": "cooling_system_failure",
+      "action": "inspect_and_repair_cooling_system"
+    },
+    "ground_truth": {
+      "root_cause": "overheating_pump",
+      "action": "inspect_coolant_and_clear_blockage"
+    },
+    "elapsed_sec": 299.72,
+    "steps": [
+      {
+        "step": 1,
+        "tool": "read_sensor",
+        "args": {
+          "device": "Pump-01",
+          "metric": "temperature"
+        },
+        "observation": "Pump-01 temperature = 92.5 C (normal: 45-65 C)"
+      },
+      {
+        "step": 2,
+        "tool": "submit_diagnosis",
+        "args": {
+          "device": "Pump-01",
+          "root_cause": "cooling_system_failure",
+          "action": "inspect_and_repair_cooling_system"
+        },
+        "observation": "Diagnosis recorded for Pump-01: root_cause='cooling_system_failure', action='inspect_and_repair_cooling_system'."
+      }
+    ]
+  },
+  {
+    "fault_id": "fault_02",
+    "model": "qwen3:8b",
+    "alert": "Motor-03 is making abnormal mechanical noise on Conveyor 2.",
+    "submitted": {
+      "device": "Motor-03",
+      "root_cause": "bearing_wear",
+      "action": "replace_motor_bearings"
+    },
+    "ground_truth": {
+      "root_cause": "bearing_wear",
+      "action": "replace_motor_bearings_and_realign"
+    },
+    "elapsed_sec": 189.55,
+    "steps": [
+      {
+        "step": 1,
+        "tool": "read_sensor",
+        "args": {
+          "device": "Motor-03",
+          "metric": "vibration"
+        },
+        "observation": "Motor-03 vibration = 9.8 mm/s (normal: <2.5 mm/s)"
+      },
+      {
+        "step": 2,
+        "tool": "submit_diagnosis",
+        "args": {
+          "device": "Motor-03",
+          "root_cause": "bearing_wear",
+          "action": "replace_motor_bearings"
+        },
+        "observation": "Diagnosis recorded for Motor-03: root_cause='bearing_wear', action='replace_motor_bearings'."
+      }
+    ]
+  },
+  {
+    "fault_id": "fault_03",
+    "model": "qwen3:8b",
+    "alert": "Gateway-02 is reporting high packet delay on Zone B.",
+    "submitted": {
+      "device": "Gateway-02",
+      "root_cause": "high_latency",
+      "action": "Check and replace network cables; verify switch configurations in Zone B"
+    },
+    "ground_truth": {
+      "root_cause": "network_congestion",
+      "action": "throttle_polling_rate_and_check_switch"
+    },
+    "elapsed_sec": 94.43,
+    "steps": [
+      {
+        "step": 1,
+        "tool": "read_sensor",
+        "args": {
+          "metric": "latency",
+          "device": "Gateway-02"
+        },
+        "observation": "Gateway-02 latency = 480 ms (normal: <20 ms)"
+      },
+      {
+        "step": 2,
+        "tool": "submit_diagnosis",
+        "args": {
+          "device": "Gateway-02",
+          "root_cause": "high_latency",
+          "action": "Check and replace network cables; verify switch configurations in Zone B"
+        },
+        "observation": "Diagnosis recorded for Gateway-02: root_cause='high_latency', action='Check and replace network cables; verify switch configurations in Zone B'."
+      }
+    ]
+  }
+]
