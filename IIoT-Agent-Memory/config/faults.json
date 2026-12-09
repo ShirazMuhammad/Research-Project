@@ -1,0 +1,258 @@
+{
+  "plant_name": "Plant-A Industrial IoT Simulator",
+  "version": "1.0",
+  "faults": [
+    {
+      "root_cause": "bearing_wear",
+      "category": "mechanical",
+      "asset_prefix": "Motor",
+      "alarm_codes": ["ALM-101: HIGH_VIBRATION", "ALM-104: BEARING_ACOUSTIC_WARN"],
+      "normal_ranges": {
+        "vibration_mm_s": [0.8, 2.2],
+        "temperature_c": [45.0, 62.0]
+      },
+      "fault_ranges": {
+        "vibration_mm_s": [7.5, 12.5],
+        "temperature_c": [68.0, 82.0]
+      },
+      "units": {
+        "vibration_mm_s": "mm/s",
+        "temperature_c": "C"
+      },
+      "diagnostic_test": "vibration_spectrum",
+      "diagnostic_output": "High-frequency outer-race harmonics detected at 3.2 kHz",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    },
+    {
+      "root_cause": "overheating_pump",
+      "category": "thermal",
+      "asset_prefix": "Pump",
+      "alarm_codes": ["ALM-201: PUMP_OVERTEMP", "ALM-205: LOW_FLOW_WARNING"],
+      "normal_ranges": {
+        "temperature_c": [45.0, 65.0],
+        "flow_rate_lpm": [46.0, 54.0]
+      },
+      "fault_ranges": {
+        "temperature_c": [88.0, 108.0],
+        "flow_rate_lpm": [14.0, 26.0]
+      },
+      "units": {
+        "temperature_c": "C",
+        "flow_rate_lpm": "L/min"
+      },
+      "diagnostic_test": "thermal_and_flow_check",
+      "diagnostic_output": "Coolant return delta-T critical; partial impeller obstruction",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    },
+    {
+      "root_cause": "sensor_drift",
+      "category": "instrumentation",
+      "asset_prefix": "TempSensor",
+      "alarm_codes": ["ALM-302: SIGNAL_OFFSET_DEVIATION"],
+      "normal_ranges": {
+        "temperature_c": [20.0, 26.0],
+        "ambient_ref_c": [20.0, 26.0]
+      },
+      "fault_ranges": {
+        "temperature_c": [38.0, 52.0],
+        "ambient_ref_c": [21.0, 25.0]
+      },
+      "units": {
+        "temperature_c": "C",
+        "ambient_ref_c": "C"
+      },
+      "diagnostic_test": "calibration_loop_check",
+      "diagnostic_output": "Zero-point offset +18.4 C against reference RTD probe",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    },
+    {
+      "root_cause": "network_congestion",
+      "category": "communication",
+      "asset_prefix": "Gateway",
+      "alarm_codes": ["ALM-401: TELEMETRY_PACKET_DROP", "ALM-403: BROKER_QUEUE_BACKLOG"],
+      "normal_ranges": {
+        "packet_loss_pct": [0.0, 0.8],
+        "latency_ms": [8.0, 22.0]
+      },
+      "fault_ranges": {
+        "packet_loss_pct": [18.0, 35.0],
+        "latency_ms": [320.0, 650.0]
+      },
+      "units": {
+        "packet_loss_pct": "%",
+        "latency_ms": "ms"
+      },
+      "diagnostic_test": "network_ping_and_buffer",
+      "diagnostic_output": "TX ring buffer 96% full; burst traffic exceeding bandwidth",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    },
+    {
+      "root_cause": "misconfigured_threshold",
+      "category": "configuration",
+      "asset_prefix": "PLC",
+      "alarm_codes": ["ALM-501: FALSE_HIGH_PRESSURE_TRIP", "ALM-509: CONFIG_CHECKSUM_CHANGED"],
+      "normal_ranges": {
+        "pressure_bar": [5.8, 6.4],
+        "cpu_load_pct": [15.0, 35.0]
+      },
+      "fault_ranges": {
+        "pressure_bar": [5.9, 6.3],
+        "cpu_load_pct": [20.0, 38.0]
+      },
+      "units": {
+        "pressure_bar": "bar",
+        "cpu_load_pct": "%"
+      },
+      "diagnostic_test": "config_audit",
+      "diagnostic_output": "High-alarm setpoint altered from 7.5 bar to 5.5 bar",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    },
+    {
+      "root_cause": "pump_cavitation",
+      "category": "hydraulic",
+      "asset_prefix": "Pump",
+      "alarm_codes": ["ALM-210: LOW_SUCTION_PRESSURE", "ALM-101: HIGH_VIBRATION"],
+      "normal_ranges": {
+        "suction_pressure_bar": [1.8, 2.4],
+        "vibration_mm_s": [0.8, 2.2]
+      },
+      "fault_ranges": {
+        "suction_pressure_bar": [0.3, 0.8],
+        "vibration_mm_s": [6.5, 10.5]
+      },
+      "units": {
+        "suction_pressure_bar": "bar",
+        "vibration_mm_s": "mm/s"
+      },
+      "diagnostic_test": "acoustic_cavitation_scan",
+      "diagnostic_output": "Broadband vapor bubble implosion spikes on inlet side",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    },
+    {
+      "root_cause": "clogged_filter",
+      "category": "hydraulic",
+      "asset_prefix": "FilterUnit",
+      "alarm_codes": ["ALM-601: HIGH_DIFFERENTIAL_PRESSURE"],
+      "normal_ranges": {
+        "differential_pressure_bar": [0.1, 0.4],
+        "flow_rate_lpm": [46.0, 54.0]
+      },
+      "fault_ranges": {
+        "differential_pressure_bar": [1.9, 3.2],
+        "flow_rate_lpm": [16.0, 28.0]
+      },
+      "units": {
+        "differential_pressure_bar": "bar",
+        "flow_rate_lpm": "L/min"
+      },
+      "diagnostic_test": "dp_transducer_check",
+      "diagnostic_output": "Inlet 6.3 bar vs outlet 3.7 bar across primary mesh",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    },
+    {
+      "root_cause": "valve_stuck_closed",
+      "category": "actuator",
+      "asset_prefix": "Valve",
+      "alarm_codes": ["ALM-701: VALVE_POSITION_MISMATCH", "ALM-704: ZERO_DOWNSTREAM_FLOW"],
+      "normal_ranges": {
+        "flow_rate_lpm": [46.0, 54.0],
+        "actuator_current_ma": [8.0, 14.0]
+      },
+      "fault_ranges": {
+        "flow_rate_lpm": [0.0, 3.5],
+        "actuator_current_ma": [19.5, 20.5]
+      },
+      "units": {
+        "flow_rate_lpm": "L/min",
+        "actuator_current_ma": "mA"
+      },
+      "diagnostic_test": "valve_stroke_test",
+      "diagnostic_output": "Commanded 80% open; feedback stem position stuck at 4%",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    },
+    {
+      "root_cause": "power_supply_sag",
+      "category": "electrical",
+      "asset_prefix": "PowerNode",
+      "alarm_codes": ["ALM-801: DC_BUS_UNDERVOLTAGE", "ALM-803: BROWNOUT_RESET_WARN"],
+      "normal_ranges": {
+        "bus_voltage_v": [23.6, 24.4],
+        "current_draw_a": [3.0, 4.5]
+      },
+      "fault_ranges": {
+        "bus_voltage_v": [17.5, 20.2],
+        "current_draw_a": [5.8, 7.6]
+      },
+      "units": {
+        "bus_voltage_v": "V",
+        "current_draw_a": "A"
+      },
+      "diagnostic_test": "power_quality_trace",
+      "diagnostic_output": "24V rail dipping to 18.4V under load switching",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    },
+    {
+      "root_cause": "plc_memory_leak",
+      "category": "software",
+      "asset_prefix": "PLC",
+      "alarm_codes": ["ALM-512: PLC_RAM_CRITICAL", "ALM-515: SCAN_CYCLE_OVERRUN"],
+      "normal_ranges": {
+        "memory_usage_pct": [28.0, 45.0],
+        "scan_cycle_ms": [5.0, 12.0]
+      },
+      "fault_ranges": {
+        "memory_usage_pct": [89.0, 98.0],
+        "scan_cycle_ms": [65.0, 140.0]
+      },
+      "units": {
+        "memory_usage_pct": "%",
+        "scan_cycle_ms": "ms"
+      },
+      "diagnostic_test": "runtime_heap_dump",
+      "diagnostic_output": "4,120 unfreed Modbus TCP session handles in heap",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    },
+    {
+      "root_cause": "coolant_leak",
+      "category": "thermal",
+      "asset_prefix": "Chiller",
+      "alarm_codes": ["ALM-901: LOW_COOLANT_LEVEL", "ALM-904: CHILLER_DISCHARGE_HIGH"],
+      "normal_ranges": {
+        "coolant_level_pct": [82.0, 96.0],
+        "temperature_c": [16.0, 21.0]
+      },
+      "fault_ranges": {
+        "coolant_level_pct": [22.0, 44.0],
+        "temperature_c": [31.0, 42.0]
+      },
+      "units": {
+        "coolant_level_pct": "%",
+        "temperature_c": "C"
+      },
+      "diagnostic_test": "loop_pressure_decay",
+      "diagnostic_output": "Reservoir dropping 1.8%/min; pressure decay confirmed",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    },
+    {
+      "root_cause": "loose_wiring_terminal",
+      "category": "electrical",
+      "asset_prefix": "SensorNode",
+      "alarm_codes": ["ALM-310: INTERMITTENT_OPEN_CIRCUIT", "ALM-314: CRC_FRAMING_ERRORS"],
+      "normal_ranges": {
+        "signal_noise_mv": [1.0, 4.0],
+        "packet_loss_pct": [0.0, 0.8]
+      },
+      "fault_ranges": {
+        "signal_noise_mv": [35.0, 85.0],
+        "packet_loss_pct": [6.0, 15.0]
+      },
+      "units": {
+        "signal_noise_mv": "mV",
+        "packet_loss_pct": "%"
+      },
+      "diagnostic_test": "continuity_and_ripple_test",
+      "diagnostic_output": "Intermittent impedance spikes on RS-485 terminal B",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  ]
+}

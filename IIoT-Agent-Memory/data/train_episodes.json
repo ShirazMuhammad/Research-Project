@@ -1,0 +1,1110 @@
+[
+  {
+    "episode_id": "train_009",
+    "device": "PLC-04",
+    "asset_prefix": "PLC",
+    "category": "configuration",
+    "alert": "PLC-04 triggered a false high-pressure trip despite stable line operation.",
+    "sensors": {
+      "PLC-04": {
+        "pressure_bar": {
+          "value": 6.04,
+          "unit": "bar",
+          "normal_range": [
+            5.8,
+            6.4
+          ]
+        },
+        "cpu_load_pct": {
+          "value": 37.95,
+          "unit": "%",
+          "normal_range": [
+            15.0,
+            35.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PLC-04",
+        "code": "ALM-501: FALSE_HIGH_PRESSURE_TRIP"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PLC-04",
+        "code": "ALM-509: CONFIG_CHECKSUM_CHANGED"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "config_audit",
+      "result": "High-alarm setpoint altered from 7.5 bar to 5.5 bar"
+    },
+    "ground_truth": {
+      "root_cause": "misconfigured_threshold",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    }
+  },
+  {
+    "episode_id": "train_001",
+    "device": "Motor-06",
+    "asset_prefix": "Motor",
+    "category": "mechanical",
+    "alert": "Motor-06 reported abnormal mechanical vibration and acoustic noise on Line A.",
+    "sensors": {
+      "Motor-06": {
+        "vibration_mm_s": {
+          "value": 8.06,
+          "unit": "mm/s",
+          "normal_range": [
+            0.8,
+            2.2
+          ]
+        },
+        "temperature_c": {
+          "value": 78.38,
+          "unit": "C",
+          "normal_range": [
+            45.0,
+            62.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Motor-06",
+        "code": "ALM-101: HIGH_VIBRATION"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Motor-06",
+        "code": "ALM-104: BEARING_ACOUSTIC_WARN"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "vibration_spectrum",
+      "result": "High-frequency outer-race harmonics detected at 3.2 kHz"
+    },
+    "ground_truth": {
+      "root_cause": "bearing_wear",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    }
+  },
+  {
+    "episode_id": "train_023",
+    "device": "SensorNode-02",
+    "asset_prefix": "SensorNode",
+    "category": "electrical",
+    "alert": "SensorNode-02 is showing intermittent signal noise and framing errors on the field bus.",
+    "sensors": {
+      "SensorNode-02": {
+        "signal_noise_mv": {
+          "value": 49.84,
+          "unit": "mV",
+          "normal_range": [
+            1.0,
+            4.0
+          ]
+        },
+        "packet_loss_pct": {
+          "value": 14.72,
+          "unit": "%",
+          "normal_range": [
+            0.0,
+            0.8
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "SensorNode-02",
+        "code": "ALM-310: INTERMITTENT_OPEN_CIRCUIT"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "SensorNode-02",
+        "code": "ALM-314: CRC_FRAMING_ERRORS"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "continuity_and_ripple_test",
+      "result": "Intermittent impedance spikes on RS-485 terminal B"
+    },
+    "ground_truth": {
+      "root_cause": "loose_wiring_terminal",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  },
+  {
+    "episode_id": "train_010",
+    "device": "PLC-02",
+    "asset_prefix": "PLC",
+    "category": "configuration",
+    "alert": "PLC-02 triggered a false high-pressure trip despite stable line operation.",
+    "sensors": {
+      "PLC-02": {
+        "pressure_bar": {
+          "value": 6.1,
+          "unit": "bar",
+          "normal_range": [
+            5.8,
+            6.4
+          ]
+        },
+        "cpu_load_pct": {
+          "value": 21.64,
+          "unit": "%",
+          "normal_range": [
+            15.0,
+            35.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PLC-02",
+        "code": "ALM-501: FALSE_HIGH_PRESSURE_TRIP"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PLC-02",
+        "code": "ALM-509: CONFIG_CHECKSUM_CHANGED"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "config_audit",
+      "result": "High-alarm setpoint altered from 7.5 bar to 5.5 bar"
+    },
+    "ground_truth": {
+      "root_cause": "misconfigured_threshold",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    }
+  },
+  {
+    "episode_id": "train_022",
+    "device": "Chiller-01",
+    "asset_prefix": "Chiller",
+    "category": "thermal",
+    "alert": "Chiller-01 reported a low reservoir level and rising discharge temperature.",
+    "sensors": {
+      "Chiller-01": {
+        "coolant_level_pct": {
+          "value": 25.66,
+          "unit": "%",
+          "normal_range": [
+            82.0,
+            96.0
+          ]
+        },
+        "temperature_c": {
+          "value": 36.34,
+          "unit": "C",
+          "normal_range": [
+            16.0,
+            21.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Chiller-01",
+        "code": "ALM-901: LOW_COOLANT_LEVEL"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Chiller-01",
+        "code": "ALM-904: CHILLER_DISCHARGE_HIGH"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "loop_pressure_decay",
+      "result": "Reservoir dropping 1.8%/min; pressure decay confirmed"
+    },
+    "ground_truth": {
+      "root_cause": "coolant_leak",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    }
+  },
+  {
+    "episode_id": "train_012",
+    "device": "Pump-03",
+    "asset_prefix": "Pump",
+    "category": "hydraulic",
+    "alert": "Pump-03 is vibrating heavily with unstable inlet suction pressure.",
+    "sensors": {
+      "Pump-03": {
+        "suction_pressure_bar": {
+          "value": 0.36,
+          "unit": "bar",
+          "normal_range": [
+            1.8,
+            2.4
+          ]
+        },
+        "vibration_mm_s": {
+          "value": 8.24,
+          "unit": "mm/s",
+          "normal_range": [
+            0.8,
+            2.2
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Pump-03",
+        "code": "ALM-210: LOW_SUCTION_PRESSURE"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Pump-03",
+        "code": "ALM-101: HIGH_VIBRATION"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "acoustic_cavitation_scan",
+      "result": "Broadband vapor bubble implosion spikes on inlet side"
+    },
+    "ground_truth": {
+      "root_cause": "pump_cavitation",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    }
+  },
+  {
+    "episode_id": "train_021",
+    "device": "Chiller-01",
+    "asset_prefix": "Chiller",
+    "category": "thermal",
+    "alert": "Chiller-01 reported a low reservoir level and rising discharge temperature.",
+    "sensors": {
+      "Chiller-01": {
+        "coolant_level_pct": {
+          "value": 43.32,
+          "unit": "%",
+          "normal_range": [
+            82.0,
+            96.0
+          ]
+        },
+        "temperature_c": {
+          "value": 41.19,
+          "unit": "C",
+          "normal_range": [
+            16.0,
+            21.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Chiller-01",
+        "code": "ALM-901: LOW_COOLANT_LEVEL"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Chiller-01",
+        "code": "ALM-904: CHILLER_DISCHARGE_HIGH"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "loop_pressure_decay",
+      "result": "Reservoir dropping 1.8%/min; pressure decay confirmed"
+    },
+    "ground_truth": {
+      "root_cause": "coolant_leak",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    }
+  },
+  {
+    "episode_id": "train_007",
+    "device": "Gateway-02",
+    "asset_prefix": "Gateway",
+    "category": "communication",
+    "alert": "Gateway-02 is experiencing heavy telemetry packet drops and response delay.",
+    "sensors": {
+      "Gateway-02": {
+        "packet_loss_pct": {
+          "value": 20.78,
+          "unit": "%",
+          "normal_range": [
+            0.0,
+            0.8
+          ]
+        },
+        "latency_ms": {
+          "value": 445.22,
+          "unit": "ms",
+          "normal_range": [
+            8.0,
+            22.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Gateway-02",
+        "code": "ALM-401: TELEMETRY_PACKET_DROP"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Gateway-02",
+        "code": "ALM-403: BROKER_QUEUE_BACKLOG"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "network_ping_and_buffer",
+      "result": "TX ring buffer 96% full; burst traffic exceeding bandwidth"
+    },
+    "ground_truth": {
+      "root_cause": "network_congestion",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    }
+  },
+  {
+    "episode_id": "train_018",
+    "device": "PowerNode-01",
+    "asset_prefix": "PowerNode",
+    "category": "electrical",
+    "alert": "PowerNode-01 logged a 24V DC bus undervoltage warning under load.",
+    "sensors": {
+      "PowerNode-01": {
+        "bus_voltage_v": {
+          "value": 18.12,
+          "unit": "V",
+          "normal_range": [
+            23.6,
+            24.4
+          ]
+        },
+        "current_draw_a": {
+          "value": 7.43,
+          "unit": "A",
+          "normal_range": [
+            3.0,
+            4.5
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PowerNode-01",
+        "code": "ALM-801: DC_BUS_UNDERVOLTAGE"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PowerNode-01",
+        "code": "ALM-803: BROWNOUT_RESET_WARN"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "power_quality_trace",
+      "result": "24V rail dipping to 18.4V under load switching"
+    },
+    "ground_truth": {
+      "root_cause": "power_supply_sag",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    }
+  },
+  {
+    "episode_id": "train_013",
+    "device": "FilterUnit-02",
+    "asset_prefix": "FilterUnit",
+    "category": "hydraulic",
+    "alert": "FilterUnit-02 triggered a high differential pressure alarm across the primary strainer.",
+    "sensors": {
+      "FilterUnit-02": {
+        "differential_pressure_bar": {
+          "value": 2.6,
+          "unit": "bar",
+          "normal_range": [
+            0.1,
+            0.4
+          ]
+        },
+        "flow_rate_lpm": {
+          "value": 25.34,
+          "unit": "L/min",
+          "normal_range": [
+            46.0,
+            54.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "FilterUnit-02",
+        "code": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "dp_transducer_check",
+      "result": "Inlet 6.3 bar vs outlet 3.7 bar across primary mesh"
+    },
+    "ground_truth": {
+      "root_cause": "clogged_filter",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    }
+  },
+  {
+    "episode_id": "train_006",
+    "device": "TempSensor-01",
+    "asset_prefix": "TempSensor",
+    "category": "instrumentation",
+    "alert": "TempSensor-01 is reporting an unusually high temperature reading compared to the zone.",
+    "sensors": {
+      "TempSensor-01": {
+        "temperature_c": {
+          "value": 47.26,
+          "unit": "C",
+          "normal_range": [
+            20.0,
+            26.0
+          ]
+        },
+        "ambient_ref_c": {
+          "value": 24.09,
+          "unit": "C",
+          "normal_range": [
+            20.0,
+            26.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "TempSensor-01",
+        "code": "ALM-302: SIGNAL_OFFSET_DEVIATION"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "calibration_loop_check",
+      "result": "Zero-point offset +18.4 C against reference RTD probe"
+    },
+    "ground_truth": {
+      "root_cause": "sensor_drift",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    }
+  },
+  {
+    "episode_id": "train_016",
+    "device": "Valve-05",
+    "asset_prefix": "Valve",
+    "category": "actuator",
+    "alert": "Valve-05 reports zero downstream flow while commanded open.",
+    "sensors": {
+      "Valve-05": {
+        "flow_rate_lpm": {
+          "value": 1.48,
+          "unit": "L/min",
+          "normal_range": [
+            46.0,
+            54.0
+          ]
+        },
+        "actuator_current_ma": {
+          "value": 19.71,
+          "unit": "mA",
+          "normal_range": [
+            8.0,
+            14.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Valve-05",
+        "code": "ALM-701: VALVE_POSITION_MISMATCH"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Valve-05",
+        "code": "ALM-704: ZERO_DOWNSTREAM_FLOW"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "valve_stroke_test",
+      "result": "Commanded 80% open; feedback stem position stuck at 4%"
+    },
+    "ground_truth": {
+      "root_cause": "valve_stuck_closed",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    }
+  },
+  {
+    "episode_id": "train_004",
+    "device": "Pump-02",
+    "asset_prefix": "Pump",
+    "category": "thermal",
+    "alert": "Pump-02 triggered a high-temperature and reduced-flow warning on Loop 2.",
+    "sensors": {
+      "Pump-02": {
+        "temperature_c": {
+          "value": 101.96,
+          "unit": "C",
+          "normal_range": [
+            45.0,
+            65.0
+          ]
+        },
+        "flow_rate_lpm": {
+          "value": 18.08,
+          "unit": "L/min",
+          "normal_range": [
+            46.0,
+            54.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Pump-02",
+        "code": "ALM-201: PUMP_OVERTEMP"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Pump-02",
+        "code": "ALM-205: LOW_FLOW_WARNING"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "thermal_and_flow_check",
+      "result": "Coolant return delta-T critical; partial impeller obstruction"
+    },
+    "ground_truth": {
+      "root_cause": "overheating_pump",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    }
+  },
+  {
+    "episode_id": "train_005",
+    "device": "TempSensor-06",
+    "asset_prefix": "TempSensor",
+    "category": "instrumentation",
+    "alert": "TempSensor-06 is reporting an unusually high temperature reading compared to the zone.",
+    "sensors": {
+      "TempSensor-06": {
+        "temperature_c": {
+          "value": 46.08,
+          "unit": "C",
+          "normal_range": [
+            20.0,
+            26.0
+          ]
+        },
+        "ambient_ref_c": {
+          "value": 23.82,
+          "unit": "C",
+          "normal_range": [
+            20.0,
+            26.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "TempSensor-06",
+        "code": "ALM-302: SIGNAL_OFFSET_DEVIATION"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "calibration_loop_check",
+      "result": "Zero-point offset +18.4 C against reference RTD probe"
+    },
+    "ground_truth": {
+      "root_cause": "sensor_drift",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    }
+  },
+  {
+    "episode_id": "train_015",
+    "device": "Valve-05",
+    "asset_prefix": "Valve",
+    "category": "actuator",
+    "alert": "Valve-05 reports zero downstream flow while commanded open.",
+    "sensors": {
+      "Valve-05": {
+        "flow_rate_lpm": {
+          "value": 0.58,
+          "unit": "L/min",
+          "normal_range": [
+            46.0,
+            54.0
+          ]
+        },
+        "actuator_current_ma": {
+          "value": 20.03,
+          "unit": "mA",
+          "normal_range": [
+            8.0,
+            14.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Valve-05",
+        "code": "ALM-701: VALVE_POSITION_MISMATCH"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Valve-05",
+        "code": "ALM-704: ZERO_DOWNSTREAM_FLOW"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "valve_stroke_test",
+      "result": "Commanded 80% open; feedback stem position stuck at 4%"
+    },
+    "ground_truth": {
+      "root_cause": "valve_stuck_closed",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    }
+  },
+  {
+    "episode_id": "train_011",
+    "device": "Pump-05",
+    "asset_prefix": "Pump",
+    "category": "hydraulic",
+    "alert": "Pump-05 is vibrating heavily with unstable inlet suction pressure.",
+    "sensors": {
+      "Pump-05": {
+        "suction_pressure_bar": {
+          "value": 0.68,
+          "unit": "bar",
+          "normal_range": [
+            1.8,
+            2.4
+          ]
+        },
+        "vibration_mm_s": {
+          "value": 9.57,
+          "unit": "mm/s",
+          "normal_range": [
+            0.8,
+            2.2
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Pump-05",
+        "code": "ALM-210: LOW_SUCTION_PRESSURE"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Pump-05",
+        "code": "ALM-101: HIGH_VIBRATION"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "acoustic_cavitation_scan",
+      "result": "Broadband vapor bubble implosion spikes on inlet side"
+    },
+    "ground_truth": {
+      "root_cause": "pump_cavitation",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    }
+  },
+  {
+    "episode_id": "train_017",
+    "device": "PowerNode-02",
+    "asset_prefix": "PowerNode",
+    "category": "electrical",
+    "alert": "PowerNode-02 logged a 24V DC bus undervoltage warning under load.",
+    "sensors": {
+      "PowerNode-02": {
+        "bus_voltage_v": {
+          "value": 17.52,
+          "unit": "V",
+          "normal_range": [
+            23.6,
+            24.4
+          ]
+        },
+        "current_draw_a": {
+          "value": 7.07,
+          "unit": "A",
+          "normal_range": [
+            3.0,
+            4.5
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PowerNode-02",
+        "code": "ALM-801: DC_BUS_UNDERVOLTAGE"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PowerNode-02",
+        "code": "ALM-803: BROWNOUT_RESET_WARN"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "power_quality_trace",
+      "result": "24V rail dipping to 18.4V under load switching"
+    },
+    "ground_truth": {
+      "root_cause": "power_supply_sag",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    }
+  },
+  {
+    "episode_id": "train_014",
+    "device": "FilterUnit-01",
+    "asset_prefix": "FilterUnit",
+    "category": "hydraulic",
+    "alert": "FilterUnit-01 triggered a high differential pressure alarm across the primary strainer.",
+    "sensors": {
+      "FilterUnit-01": {
+        "differential_pressure_bar": {
+          "value": 2.68,
+          "unit": "bar",
+          "normal_range": [
+            0.1,
+            0.4
+          ]
+        },
+        "flow_rate_lpm": {
+          "value": 21.86,
+          "unit": "L/min",
+          "normal_range": [
+            46.0,
+            54.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "FilterUnit-01",
+        "code": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "dp_transducer_check",
+      "result": "Inlet 6.3 bar vs outlet 3.7 bar across primary mesh"
+    },
+    "ground_truth": {
+      "root_cause": "clogged_filter",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    }
+  },
+  {
+    "episode_id": "train_003",
+    "device": "Pump-03",
+    "asset_prefix": "Pump",
+    "category": "thermal",
+    "alert": "Pump-03 triggered a high-temperature and reduced-flow warning on Loop 2.",
+    "sensors": {
+      "Pump-03": {
+        "temperature_c": {
+          "value": 104.19,
+          "unit": "C",
+          "normal_range": [
+            45.0,
+            65.0
+          ]
+        },
+        "flow_rate_lpm": {
+          "value": 14.08,
+          "unit": "L/min",
+          "normal_range": [
+            46.0,
+            54.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Pump-03",
+        "code": "ALM-201: PUMP_OVERTEMP"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Pump-03",
+        "code": "ALM-205: LOW_FLOW_WARNING"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "thermal_and_flow_check",
+      "result": "Coolant return delta-T critical; partial impeller obstruction"
+    },
+    "ground_truth": {
+      "root_cause": "overheating_pump",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    }
+  },
+  {
+    "episode_id": "train_002",
+    "device": "Motor-02",
+    "asset_prefix": "Motor",
+    "category": "mechanical",
+    "alert": "Motor-02 reported abnormal mechanical vibration and acoustic noise on Line A.",
+    "sensors": {
+      "Motor-02": {
+        "vibration_mm_s": {
+          "value": 8.62,
+          "unit": "mm/s",
+          "normal_range": [
+            0.8,
+            2.2
+          ]
+        },
+        "temperature_c": {
+          "value": 78.31,
+          "unit": "C",
+          "normal_range": [
+            45.0,
+            62.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Motor-02",
+        "code": "ALM-101: HIGH_VIBRATION"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Motor-02",
+        "code": "ALM-104: BEARING_ACOUSTIC_WARN"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "vibration_spectrum",
+      "result": "High-frequency outer-race harmonics detected at 3.2 kHz"
+    },
+    "ground_truth": {
+      "root_cause": "bearing_wear",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    }
+  },
+  {
+    "episode_id": "train_020",
+    "device": "PLC-01",
+    "asset_prefix": "PLC",
+    "category": "software",
+    "alert": "PLC-01 triggered a critical RAM utilization and scan-cycle overrun alarm.",
+    "sensors": {
+      "PLC-01": {
+        "memory_usage_pct": {
+          "value": 89.55,
+          "unit": "%",
+          "normal_range": [
+            28.0,
+            45.0
+          ]
+        },
+        "scan_cycle_ms": {
+          "value": 119.62,
+          "unit": "ms",
+          "normal_range": [
+            5.0,
+            12.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PLC-01",
+        "code": "ALM-512: PLC_RAM_CRITICAL"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PLC-01",
+        "code": "ALM-515: SCAN_CYCLE_OVERRUN"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "runtime_heap_dump",
+      "result": "4,120 unfreed Modbus TCP session handles in heap"
+    },
+    "ground_truth": {
+      "root_cause": "plc_memory_leak",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    }
+  },
+  {
+    "episode_id": "train_024",
+    "device": "SensorNode-05",
+    "asset_prefix": "SensorNode",
+    "category": "electrical",
+    "alert": "SensorNode-05 is showing intermittent signal noise and framing errors on the field bus.",
+    "sensors": {
+      "SensorNode-05": {
+        "signal_noise_mv": {
+          "value": 71.79,
+          "unit": "mV",
+          "normal_range": [
+            1.0,
+            4.0
+          ]
+        },
+        "packet_loss_pct": {
+          "value": 6.55,
+          "unit": "%",
+          "normal_range": [
+            0.0,
+            0.8
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "SensorNode-05",
+        "code": "ALM-310: INTERMITTENT_OPEN_CIRCUIT"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "SensorNode-05",
+        "code": "ALM-314: CRC_FRAMING_ERRORS"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "continuity_and_ripple_test",
+      "result": "Intermittent impedance spikes on RS-485 terminal B"
+    },
+    "ground_truth": {
+      "root_cause": "loose_wiring_terminal",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  },
+  {
+    "episode_id": "train_008",
+    "device": "Gateway-02",
+    "asset_prefix": "Gateway",
+    "category": "communication",
+    "alert": "Gateway-02 is experiencing heavy telemetry packet drops and response delay.",
+    "sensors": {
+      "Gateway-02": {
+        "packet_loss_pct": {
+          "value": 29.64,
+          "unit": "%",
+          "normal_range": [
+            0.0,
+            0.8
+          ]
+        },
+        "latency_ms": {
+          "value": 598.14,
+          "unit": "ms",
+          "normal_range": [
+            8.0,
+            22.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Gateway-02",
+        "code": "ALM-401: TELEMETRY_PACKET_DROP"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "Gateway-02",
+        "code": "ALM-403: BROKER_QUEUE_BACKLOG"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "network_ping_and_buffer",
+      "result": "TX ring buffer 96% full; burst traffic exceeding bandwidth"
+    },
+    "ground_truth": {
+      "root_cause": "network_congestion",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    }
+  },
+  {
+    "episode_id": "train_019",
+    "device": "PLC-01",
+    "asset_prefix": "PLC",
+    "category": "software",
+    "alert": "PLC-01 triggered a critical RAM utilization and scan-cycle overrun alarm.",
+    "sensors": {
+      "PLC-01": {
+        "memory_usage_pct": {
+          "value": 95.06,
+          "unit": "%",
+          "normal_range": [
+            28.0,
+            45.0
+          ]
+        },
+        "scan_cycle_ms": {
+          "value": 138.81,
+          "unit": "ms",
+          "normal_range": [
+            5.0,
+            12.0
+          ]
+        }
+      }
+    },
+    "alarms": [
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PLC-01",
+        "code": "ALM-512: PLC_RAM_CRITICAL"
+      },
+      {
+        "timestamp": "2026-12-09T08:14:00Z",
+        "device": "PLC-01",
+        "code": "ALM-515: SCAN_CYCLE_OVERRUN"
+      }
+    ],
+    "diagnostic": {
+      "test_name": "runtime_heap_dump",
+      "result": "4,120 unfreed Modbus TCP session handles in heap"
+    },
+    "ground_truth": {
+      "root_cause": "plc_memory_leak",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    }
+  }
+]
