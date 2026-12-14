@@ -1,0 +1,39 @@
+{
+  "best_model": "llama3.1:8b",
+  "reason": "100% solved with 100% tool-grounded execution and lowest average latency.",
+  "models": [
+    {
+      "model": "llama3.1:8b",
+      "episodes": 3,
+      "solved": 3,
+      "accuracy_pct": 100.0,
+      "tool_grounded_solves": 3,
+      "tool_grounded_pct": 100.0,
+      "avg_steps": 3.0,
+      "avg_latency_sec": 18.05,
+      "rank": 1
+    },
+    {
+      "model": "qwen3:8b",
+      "episodes": 3,
+      "solved": 3,
+      "accuracy_pct": 100.0,
+      "tool_grounded_solves": 3,
+      "tool_grounded_pct": 100.0,
+      "avg_steps": 3.0,
+      "avg_latency_sec": 25.42,
+      "rank": 2
+    },
+    {
+      "model": "mistral:7b",
+      "episodes": 3,
+      "solved": 2,
+      "accuracy_pct": 66.7,
+      "tool_grounded_solves": 1,
+      "tool_grounded_pct": 33.3,
+      "avg_steps": 1.67,
+      "avg_latency_sec": 26.34,
+      "rank": 3
+    }
+  ]
+}

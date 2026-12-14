@@ -1,0 +1,106 @@
+{
+  "run_label": "M0_no_memory_llama3_1_8b",
+  "total_episodes": 60,
+  "overall_solve_rate_pct": 100.0,
+  "solved_episodes": 60,
+  "device_accuracy_pct": 100.0,
+  "root_cause_accuracy_pct": 100.0,
+  "action_accuracy_pct": 100.0,
+  "mean_partial_score": 1.0,
+  "on_time_submission_rate_pct": 100.0,
+  "manual_usage_rate_pct": 100.0,
+  "diagnostic_probe_rate_pct": 100.0,
+  "avg_tool_calls_per_episode": 4.45,
+  "failure_modes": {},
+  "per_fault_breakdown": {
+    "bearing_wear": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "overheating_pump": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "sensor_drift": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "network_congestion": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "misconfigured_threshold": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "pump_cavitation": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "clogged_filter": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "valve_stuck_closed": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "power_supply_sag": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "plc_memory_leak": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "coolant_leak": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    },
+    "loose_wiring_terminal": {
+      "total": 5,
+      "solved": 5,
+      "root_cause_correct": 5,
+      "action_correct": 5,
+      "solve_rate_pct": 100.0
+    }
+  },
+  "model": "llama3.1:8b",
+  "mode": "M0_no_memory",
+  "dataset": "episodes_60_base.json",
+  "total_tokens": 330751,
+  "total_elapsed_sec": 1080.15
+}

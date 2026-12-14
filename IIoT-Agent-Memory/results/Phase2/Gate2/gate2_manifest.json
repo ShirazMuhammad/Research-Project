@@ -1,0 +1,64 @@
+{
+  "gate": "Gate 2 - Frozen 60-Episode Dataset & End-to-End Baseline Verification",
+  "status": "PASSED",
+  "frozen_at_utc": "2026-12-14T01:47:27.981751+00:00",
+  "fallback_triggered": false,
+  "dataset": {
+    "filename": "episodes_60_base.json",
+    "frozen_snapshot": "D:\\Research-Project\\IIoT-Agent-Memory\\results\\Phase2\\gate2\\episodes_60_base_frozen.json",
+    "sha256": "229e9a42042d6def4b0b48ec2408e25ebd3f9f7f878d74bc0a5755ac49044297",
+    "source_path": "D:\\Research-Project\\IIoT-Agent-Memory\\data\\Frozen Dataset\\episodes_60_base.json",
+    "total_episodes": 60,
+    "unique_episode_ids": 60,
+    "num_fault_classes": 12,
+    "episodes_per_class": {
+      "bearing_wear": 5,
+      "clogged_filter": 5,
+      "coolant_leak": 5,
+      "loose_wiring_terminal": 5,
+      "misconfigured_threshold": 5,
+      "network_congestion": 5,
+      "overheating_pump": 5,
+      "plc_memory_leak": 5,
+      "power_supply_sag": 5,
+      "pump_cavitation": 5,
+      "sensor_drift": 5,
+      "valve_stuck_closed": 5
+    }
+  },
+  "baseline_runs": [
+    {
+      "model": "llama3.1:8b",
+      "stream_file": "m0_llama3_1_8b_stream.jsonl",
+      "summary_file": "m0_llama3_1_8b_summary.json",
+      "completed_episodes": 60,
+      "solved_episodes": 60,
+      "solve_rate_pct": 100.0,
+      "mean_partial_score": 1.0,
+      "stream_sha256": "9f67c88432e307e4113c1b2a275898b4947c8aa1a29b109ea0e099754d6fdb39",
+      "summary_sha256": "d2021cef0f1b63e5bbb5b62c4504b6cf8522336ba4834f0d33abcc09a3f5d668"
+    },
+    {
+      "model": "mistral:7b",
+      "stream_file": "m0_mistral_7b_stream.jsonl",
+      "summary_file": "m0_mistral_7b_summary.json",
+      "completed_episodes": 60,
+      "solved_episodes": 59,
+      "solve_rate_pct": 98.33,
+      "mean_partial_score": 0.9933,
+      "stream_sha256": "44109a99dfa9bd7bda48ab2d81005a725106b0fee701acf5a3627f9bf0e8b4db",
+      "summary_sha256": "5b49620438762e0bb9fa161ff4c4f28a68eeae0b84d11c3babaf3c49547b6508"
+    },
+    {
+      "model": "qwen3:8b",
+      "stream_file": "m0_qwen3_8b_stream.jsonl",
+      "summary_file": "m0_qwen3_8b_summary.json",
+      "completed_episodes": 60,
+      "solved_episodes": 53,
+      "solve_rate_pct": 88.33,
+      "mean_partial_score": 0.91,
+      "stream_sha256": "dd91f7b51d4904dfb411cd6195a597f6c10e1c75db05a7eb8e42eb5f273dc2fc",
+      "summary_sha256": "f46dbe7f370af4459dcb3ad6b49539f45d849981bd8db1f58aed95e949ce0c58"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+[
+  {
+    "scenario_id": "bearing_wear_occ01",
+    "device": "Motor-B01",
+    "fault_type": "bearing_wear",
+    "category": "mechanical",
+    "target_values": {
+      "vibration_mm_s": 10.0,
+      "temperature_c": 75.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "Bearing wear on Motor-B01 causes gradual increases in vibration and temperature as the bearing surfaces degrade over time, leading to mechanical imbalance and increased friction.",
+    "ground_truth": {
+      "device": "Motor-B01",
+      "root_cause": "bearing_wear",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    }
+  },
+  {
+    "scenario_id": "overheating_pump_occ01",
+    "device": "Pump-D01",
+    "fault_type": "overheating_pump",
+    "category": "thermal",
+    "target_values": {
+      "temperature_c": 95.0,
+      "flow_rate_lpm": 20.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The pump experiences a gradual increase in temperature due to insufficient cooling, while the flow rate decreases slightly as the pump efficiency drops under thermal stress.",
+    "ground_truth": {
+      "device": "Pump-D01",
+      "root_cause": "overheating_pump",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    }
+  },
+  {
+    "scenario_id": "sensor_drift_occ01",
+    "device": "TempSensor-A01",
+    "fault_type": "sensor_drift",
+    "category": "instrumentation",
+    "target_values": {
+      "temperature_c": 45.0,
+      "ambient_ref_c": 23.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The TempSensor-A01 experiences a gradual drift in its temperature readings due to a faulty calibration, causing the measured temperature to rise steadily from the ambient reference value over time.",
+    "ground_truth": {
+      "device": "TempSensor-A01",
+      "root_cause": "sensor_drift",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    }
+  },
+  {
+    "scenario_id": "network_congestion_occ01",
+    "device": "Gateway-C01",
+    "fault_type": "network_congestion",
+    "category": "communication",
+    "target_values": {
+      "packet_loss_pct": 28.5,
+      "latency_ms": 480.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The Gateway-C01 experiences a gradual increase in network congestion due to a growing number of simultaneous data transfers, leading to rising packet loss and latency over time.",
+    "ground_truth": {
+      "device": "Gateway-C01",
+      "root_cause": "network_congestion",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    }
+  },
+  {
+    "scenario_id": "misconfigured_threshold_occ01",
+    "device": "PLC-D01",
+    "fault_type": "misconfigured_threshold",
+    "category": "configuration",
+    "target_values": {
+      "pressure_bar": 6.1,
+      "cpu_load_pct": 28.5
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The misconfigured threshold on PLC-D01 causes the pressure sensor to trigger false alarms as the pressure gradually drifts into the faulty range. Simultaneously, the CPU load increases slowly due to inefficient threshold handling, leading to performance degradation.",
+    "ground_truth": {
+      "device": "PLC-D01",
+      "root_cause": "misconfigured_threshold",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    }
+  },
+  {
+    "scenario_id": "pump_cavitation_occ01",
+    "device": "Pump-B01",
+    "fault_type": "pump_cavitation",
+    "category": "hydraulic",
+    "target_values": {
+      "suction_pressure_bar": 0.5,
+      "vibration_mm_s": 8.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The pump experiences a gradual decrease in suction pressure due to cavitation, leading to increased vibration as the cavitation bubbles form and collapse within the pump casing.",
+    "ground_truth": {
+      "device": "Pump-B01",
+      "root_cause": "pump_cavitation",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    }
+  },
+  {
+    "scenario_id": "clogged_filter_occ01",
+    "device": "FilterUnit-B01",
+    "fault_type": "clogged_filter",
+    "category": "hydraulic",
+    "target_values": {
+      "differential_pressure_bar": 2.5,
+      "flow_rate_lpm": 22.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The clogged_filter fault on FilterUnit-B01 causes a gradual increase in differential pressure as contaminants accumulate, while the flow rate decreases over time due to restricted passage.",
+    "ground_truth": {
+      "device": "FilterUnit-B01",
+      "root_cause": "clogged_filter",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    }
+  },
+  {
+    "scenario_id": "valve_stuck_closed_occ01",
+    "device": "Valve-C01",
+    "fault_type": "valve_stuck_closed",
+    "category": "actuator",
+    "target_values": {
+      "flow_rate_lpm": 2.8,
+      "actuator_current_ma": 20.1
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The valve begins to stick slightly closed due to internal debris, causing a gradual reduction in flow rate. The actuator current increases slightly as it tries to overcome the resistance, indicating partial valve closure.",
+    "ground_truth": {
+      "device": "Valve-C01",
+      "root_cause": "valve_stuck_closed",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    }
+  },
+  {
+    "scenario_id": "power_supply_sag_occ01",
+    "device": "PowerNode-D01",
+    "fault_type": "power_supply_sag",
+    "category": "electrical",
+    "target_values": {
+      "bus_voltage_v": 18.3,
+      "current_draw_a": 6.2
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The bus voltage gradually drops below nominal levels due to a partial load imbalance, while the current draw increases as the power supply struggles to maintain stable output.",
+    "ground_truth": {
+      "device": "PowerNode-D01",
+      "root_cause": "power_supply_sag",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    }
+  },
+  {
+    "scenario_id": "plc_memory_leak_occ01",
+    "device": "PLC-B01",
+    "fault_type": "plc_memory_leak",
+    "category": "software",
+    "target_values": {
+      "memory_usage_pct": 93.5,
+      "scan_cycle_ms": 105.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The PLC-B01 experiences a gradual memory leak due to improper memory management in its runtime environment, causing memory usage to rise and scan cycle times to increase over time.",
+    "ground_truth": {
+      "device": "PLC-B01",
+      "root_cause": "plc_memory_leak",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    }
+  },
+  {
+    "scenario_id": "coolant_leak_occ01",
+    "device": "Chiller-D01",
+    "fault_type": "coolant_leak",
+    "category": "thermal",
+    "target_values": {
+      "coolant_level_pct": 33.0,
+      "temperature_c": 36.5
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "A small leak in the chiller's coolant system causes a gradual decrease in coolant level, leading to increased operating temperature as the cooling capacity diminishes over time.",
+    "ground_truth": {
+      "device": "Chiller-D01",
+      "root_cause": "coolant_leak",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    }
+  },
+  {
+    "scenario_id": "loose_wiring_terminal_occ01",
+    "device": "SensorNode-A01",
+    "fault_type": "loose_wiring_terminal",
+    "category": "electrical",
+    "target_values": {
+      "signal_noise_mv": 60.5,
+      "packet_loss_pct": 10.2
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "Loose wiring at the terminal of SensorNode-A01 causes intermittent contact, leading to a gradual increase in signal noise and packet loss over time as the connection becomes more unstable.",
+    "ground_truth": {
+      "device": "SensorNode-A01",
+      "root_cause": "loose_wiring_terminal",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  }
+]

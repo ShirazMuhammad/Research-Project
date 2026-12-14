@@ -1,0 +1,206 @@
+[
+  {
+    "scenario_id": "bearing_wear_occ01",
+    "device": "Motor-B01",
+    "fault_type": "bearing_wear",
+    "category": "mechanical",
+    "target_values": {
+      "vibration_mm_s": 9.5,
+      "temperature_c": 75.5
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The bearing wear on Motor-B01 develops gradually over time. This is due to increased friction and heat caused by the degradation of the bearing's surface. As a result, the motor's vibration levels and temperature rise, reaching the target values of 9.5 mm/s for vibration and 75.5\u00b0C for temperature.",
+    "ground_truth": {
+      "device": "Motor-B01",
+      "root_cause": "bearing_wear",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    }
+  },
+  {
+    "scenario_id": "overheating_pump_occ01",
+    "device": "Pump-D01",
+    "fault_type": "overheating_pump",
+    "category": "thermal",
+    "target_values": {
+      "temperature_c": 98.5,
+      "flow_rate_lpm": 18.7
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "A gradual increase in the internal friction within Pump-D01's components leads to a slow but continuous rise in temperature and a corresponding decrease in flow rate.",
+    "ground_truth": {
+      "device": "Pump-D01",
+      "root_cause": "overheating_pump",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    }
+  },
+  {
+    "scenario_id": "sensor_drift_occ01",
+    "device": "TempSensor-A01",
+    "fault_type": "sensor_drift",
+    "category": "instrumentation",
+    "target_values": {
+      "temperature_c": 45.0,
+      "ambient_ref_c": 23.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The TempSensor-A01 starts to exhibit a gradual drift in its temperature readings, with the recorded temperature steadily increasing over time. This drift is caused by factors such as aging or contamination of the sensor element.",
+    "ground_truth": {
+      "device": "TempSensor-A01",
+      "root_cause": "sensor_drift",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    }
+  },
+  {
+    "scenario_id": "network_congestion_occ01",
+    "device": "Gateway-C01",
+    "fault_type": "network_congestion",
+    "category": "communication",
+    "target_values": {
+      "packet_loss_pct": 25.0,
+      "latency_ms": 530.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The gradual drift in network congestion on Gateway-C01 starts with a slight increase in packet loss percentage and latency, eventually reaching the specified ranges of 25% packet loss and 530ms latency over a period of several hours.",
+    "ground_truth": {
+      "device": "Gateway-C01",
+      "root_cause": "network_congestion",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    }
+  },
+  {
+    "scenario_id": "misconfigured_threshold_occ01",
+    "device": "PLC-D01",
+    "fault_type": "misconfigured_threshold",
+    "category": "configuration",
+    "target_values": {
+      "pressure_bar": 6.1,
+      "cpu_load_pct": 35.5
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The fault occurs due to a misconfigured threshold in PLC-D01's settings. Over time, the pressure_bar value gradually drifts above the upper limit (6.3 bar) set in the threshold configuration, while the cpu_load_pct also increases slowly, reaching 35.5%.",
+    "ground_truth": {
+      "device": "PLC-D01",
+      "root_cause": "misconfigured_threshold",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    }
+  },
+  {
+    "scenario_id": "pump_cavitation_occ01",
+    "device": "Pump-B01",
+    "fault_type": "pump_cavitation",
+    "category": "hydraulic",
+    "target_values": {
+      "suction_pressure_bar": 0.5,
+      "vibration_mm_s": 7.5
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "Over time, the suction pressure of Pump-B01 gradually decreases due to cavitation, caused by a reduction in the liquid level or an increase in the pump speed. This decrease in suction pressure leads to an increase in pump vibration.",
+    "ground_truth": {
+      "device": "Pump-B01",
+      "root_cause": "pump_cavitation",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    }
+  },
+  {
+    "scenario_id": "clogged_filter_occ01",
+    "device": "FilterUnit-B01",
+    "fault_type": "clogged_filter",
+    "category": "hydraulic",
+    "target_values": {
+      "differential_pressure_bar": 2.5,
+      "flow_rate_lpm": 22.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "Over time, debris accumulates in the FilterUnit-B01, causing a gradual increase in differential pressure and a corresponding decrease in flow rate.",
+    "ground_truth": {
+      "device": "FilterUnit-B01",
+      "root_cause": "clogged_filter",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    }
+  },
+  {
+    "scenario_id": "valve_stuck_closed_occ01",
+    "device": "Valve-C01",
+    "fault_type": "valve_stuck_closed",
+    "category": "actuator",
+    "target_values": {
+      "flow_rate_lpm": 0.0,
+      "actuator_current_ma": 19.5
+    },
+    "progression_type": "sudden_step",
+    "how_it_develops": "During routine maintenance, the actuator of Valve-C01 experiences an unexpected failure, causing it to get stuck in the closed position. This results in an immediate drop in the flow rate to zero and a reduction in the actuator current to 19.5 mA.",
+    "ground_truth": {
+      "device": "Valve-C01",
+      "root_cause": "valve_stuck_closed",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    }
+  },
+  {
+    "scenario_id": "power_supply_sag_occ01",
+    "device": "PowerNode-D01",
+    "fault_type": "power_supply_sag",
+    "category": "electrical",
+    "target_values": {
+      "bus_voltage_v": 18.9,
+      "current_draw_a": 6.7
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The PowerNode-D01 experiences a gradual decrease in bus voltage from the normal range of 20.2V to 18.9V over a period of several hours due to a sag in the power supply. Simultaneously, the current draw slightly increases from 5.8A to 6.7A as the node struggles to maintain normal operation with the reduced voltage.",
+    "ground_truth": {
+      "device": "PowerNode-D01",
+      "root_cause": "power_supply_sag",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    }
+  },
+  {
+    "scenario_id": "plc_memory_leak_occ01",
+    "device": "PLC-B01",
+    "fault_type": "plc_memory_leak",
+    "category": "software",
+    "target_values": {
+      "memory_usage_pct": 95.0,
+      "scan_cycle_ms": 120.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The PLC-B01 starts experiencing a memory leak, with the memory usage gradually increasing from its normal range of 70% to 95% over a period of several days. Simultaneously, the scan cycle time also extends from the typical 50ms to 120ms due to the increased memory usage, which affects the PLC's response time.",
+    "ground_truth": {
+      "device": "PLC-B01",
+      "root_cause": "plc_memory_leak",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    }
+  },
+  {
+    "scenario_id": "coolant_leak_occ01",
+    "device": "Chiller-D01",
+    "fault_type": "coolant_leak",
+    "category": "thermal",
+    "target_values": {
+      "coolant_level_pct": 33.0,
+      "temperature_c": 36.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "The coolant level in Chiller-D01 gradually decreases due to a small but persistent leak in the coolant system, causing the temperature to rise slightly as the coolant level drops below the optimal range.",
+    "ground_truth": {
+      "device": "Chiller-D01",
+      "root_cause": "coolant_leak",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    }
+  },
+  {
+    "scenario_id": "loose_wiring_terminal_occ01",
+    "device": "SensorNode-A01",
+    "fault_type": "loose_wiring_terminal",
+    "category": "electrical",
+    "target_values": {
+      "signal_noise_mv": 55.0,
+      "packet_loss_pct": 12.0
+    },
+    "progression_type": "gradual_drift",
+    "how_it_develops": "Over a period of several hours, the connection between the terminal wires of SensorNode-A01 begins to loosen, causing an increase in the signal noise to approximately 55 mV and a steady packet loss of around 12%.",
+    "ground_truth": {
+      "device": "SensorNode-A01",
+      "root_cause": "loose_wiring_terminal",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  }
+]

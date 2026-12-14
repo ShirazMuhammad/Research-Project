@@ -8,10 +8,10 @@ A research framework for Industrial Internet of Things (IIoT) fault diagnosis us
 - **Shared Semantic Memory & Sanitization:** Extracts reusable diagnostic trajectories and sanitizes sensitive context before cross-agent knowledge transfer.
 
 ## Project Structure
-- `src/agent.py` – ReAct agent implementation, prompt orchestration, and tool-calling logic
-- `src/simulator.py` – Industrial fault simulation environment and execution loop
-- `src/generate_episodes.py` – Synthetic fault episode and scenario generator
-- `src/test_tools.py` – Unit tests for sensor and alarm tool schemas
+- `src/p1_basic_agent.py` – ReAct agent implementation, prompt orchestration, and tool-calling logic
+- `src/p2_simulator.py` – Industrial fault simulation environment and execution loop
+- `src/p2_generate_episodes.py` – Synthetic fault episode and scenario generator
+- `src/p1_tool_check.py` – Unit tests for sensor and alarm tool schemas
 - `config/faults.json` – Industrial fault definitions and threshold parameters
 - `docs/maintenance_manual.md` – Domain knowledge base and troubleshooting reference for agents
 - `results/` – Benchmark evaluation logs (`gate1_logs.json`, `gate2_logs.json`) across industrial fault scenarios

@@ -1,0 +1,131 @@
+[
+  {
+    "model": "llama3.1:8b",
+    "device": "Pump-01",
+    "alert": "High temperature warning on Pump-01",
+    "expected_cause": "overheating_pump",
+    "final_answer": "Based on the alarm log and sensor readings, the root cause of the high temperature warning on Pump-01 is a blocked coolant return, which is causing the pump to overheat.\n\nRecommended corrective action: Clear the blockage in the coolant return line to ensure proper coolant flow and prevent overheating.",
+    "solved": true,
+    "steps": 3,
+    "latency_sec": 23.66,
+    "trace": [
+      {
+        "step": 1,
+        "thought": "",
+        "tool": "get_alarm_log",
+        "args": {
+          "device": "Pump-01"
+        },
+        "observation": {
+          "device": "Pump-01",
+          "alarm": "ALM-201: PUMP_OVERTEMP - Coolant return blocked"
+        }
+      },
+      {
+        "step": 1,
+        "thought": "",
+        "tool": "read_sensor",
+        "args": {
+          "device": "Pump-01"
+        },
+        "observation": {
+          "device": "Pump-01",
+          "sensors": {
+            "temperature_c": 96.5,
+            "flow_rate_lpm": 18.2
+          }
+        }
+      },
+      {
+        "step": 2,
+        "final_response": "Based on the alarm log and sensor readings, the root cause of the high temperature warning on Pump-01 is a blocked coolant return, which is causing the pump to overheat.\n\nRecommended corrective action: Clear the blockage in the coolant return line to ensure proper coolant flow and prevent overheating."
+      }
+    ]
+  },
+  {
+    "model": "llama3.1:8b",
+    "device": "Motor-02",
+    "alert": "Abnormal vibration detected on Motor-02",
+    "expected_cause": "bearing_wear",
+    "final_answer": "Based on the alarm log and sensor readings, the root cause of the abnormal vibration on Motor-02 is a bearing harmonic spike at 3.2 kHz, which is likely due to a worn or misaligned bearing.\n\nRecommended corrective action: Replace the bearing on Motor-02 with a new one, and ensure proper alignment and installation to prevent further vibration issues. Additionally, consider performing a vibration analysis to identify any underlying causes and take preventative measures to avoid similar issues in the future.",
+    "solved": true,
+    "steps": 3,
+    "latency_sec": 16.69,
+    "trace": [
+      {
+        "step": 1,
+        "thought": "",
+        "tool": "get_alarm_log",
+        "args": {
+          "device": "Motor-02"
+        },
+        "observation": {
+          "device": "Motor-02",
+          "alarm": "ALM-101: HIGH_VIBRATION - Bearing harmonic spike at 3.2 kHz"
+        }
+      },
+      {
+        "step": 1,
+        "thought": "",
+        "tool": "read_sensor",
+        "args": {
+          "device": "Motor-02"
+        },
+        "observation": {
+          "device": "Motor-02",
+          "sensors": {
+            "vibration_mm_s": 9.8,
+            "temperature_c": 74.0
+          }
+        }
+      },
+      {
+        "step": 2,
+        "final_response": "Based on the alarm log and sensor readings, the root cause of the abnormal vibration on Motor-02 is a bearing harmonic spike at 3.2 kHz, which is likely due to a worn or misaligned bearing.\n\nRecommended corrective action: Replace the bearing on Motor-02 with a new one, and ensure proper alignment and installation to prevent further vibration issues. Additionally, consider performing a vibration analysis to identify any underlying causes and take preventative measures to avoid similar issues in the future."
+      }
+    ]
+  },
+  {
+    "model": "llama3.1:8b",
+    "device": "PLC-03",
+    "alert": "Process trip triggered on PLC-03",
+    "expected_cause": "misconfigured_threshold",
+    "final_answer": "Based on the alarm log and sensor readings, the root cause of the process trip on PLC-03 is a FALSE_HIGH_PRESSURE_TRIP due to a config checksum alteration.\n\nRecommended corrective action: Reboot PLC-03 and verify the config checksum to ensure it matches the expected value. Additionally, investigate the cause of the config checksum alteration to prevent future occurrences.",
+    "solved": true,
+    "steps": 3,
+    "latency_sec": 13.81,
+    "trace": [
+      {
+        "step": 1,
+        "thought": "",
+        "tool": "get_alarm_log",
+        "args": {
+          "device": "PLC-03"
+        },
+        "observation": {
+          "device": "PLC-03",
+          "alarm": "ALM-501: FALSE_HIGH_PRESSURE_TRIP - Config checksum altered"
+        }
+      },
+      {
+        "step": 1,
+        "thought": "",
+        "tool": "read_sensor",
+        "args": {
+          "device": "PLC-03"
+        },
+        "observation": {
+          "device": "PLC-03",
+          "sensors": {
+            "pressure_bar": 6.0,
+            "cpu_load_pct": 24.0
+          }
+        }
+      },
+      {
+        "step": 2,
+        "final_response": "Based on the alarm log and sensor readings, the root cause of the process trip on PLC-03 is a FALSE_HIGH_PRESSURE_TRIP due to a config checksum alteration.\n\nRecommended corrective action: Reboot PLC-03 and verify the config checksum to ensure it matches the expected value. Additionally, investigate the cause of the config checksum alteration to prevent future occurrences."
+      }
+    ]
+  }
+]

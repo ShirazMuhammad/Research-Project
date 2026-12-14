@@ -1,0 +1,4 @@
+rank,model,episodes,solved,accuracy_pct,tool_grounded_solves,tool_grounded_pct,avg_steps,avg_latency_sec
+1,llama3.1:8b,3,3,100.0,3,100.0,3.0,18.05
+2,qwen3:8b,3,3,100.0,3,100.0,3.0,25.42
+3,mistral:7b,3,2,66.7,1,33.3,1.67,26.34

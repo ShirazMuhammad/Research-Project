@@ -1,0 +1,4 @@
+Run,Episodes,Solve Rate,Solve vs Best,Partial Score,Device Acc,Root Cause Acc,Action Acc,Mean Tokens,Tokens vs Best,Mean Latency,Latency vs Best,Avg Tools,Tools vs Best,Failure Modes
+Llama-3.1-8B (M0),60/60,100.00%,0.00% (Best),1.000,100.0%,100.0%,100.00%,"5,512.5 ± 740.6",0.0% (Best),18.00s ± 2.55s,0.0% (Best),4.45 ± 0.78,0.0%,{}
+Mistral-7B (M0),59/60,98.33%,-1.67%,0.993,100.0%,100.0%,98.33%,"12,290.4 ± 1,179.1",+123.0%,54.71s ± 7.83s,+203.9%,3.05 ± 0.28,-31.5%,"{""wrong_action"": 1}"
+Qwen3-8B (M0),53/60,88.33%,-11.67%,0.910,95.0%,90.0%,90.00%,"11,488.4 ± 3,098.1",+108.4%,45.28s ± 17.20s,+151.5%,6.15 ± 1.06,+38.2%,"{""wrong_root_cause"": 4, ""wrong_action"": 4, ""timeout_no_submission"": 2, ""wrong_device"": 1}"

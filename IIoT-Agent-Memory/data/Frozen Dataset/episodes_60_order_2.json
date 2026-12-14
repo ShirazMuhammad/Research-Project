@@ -1,0 +1,3902 @@
+[
+  {
+    "episode_id": "sensor_drift_occ04",
+    "device": "TempSensor-A04",
+    "category": "instrumentation",
+    "alert": "ALM-302: SIGNAL_OFFSET_DEVIATION reported on TempSensor-A04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        19.69,
+        23.79,
+        27.46,
+        30.58,
+        35.03,
+        37.64,
+        41.99,
+        45.0
+      ],
+      "ambient_ref_c": [
+        25.94,
+        25.53,
+        25.2,
+        24.77,
+        24.36,
+        23.77,
+        23.44,
+        23.0
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "ambient_ref_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "TempSensor-A04",
+        "code": "ALM-302: SIGNAL_OFFSET_DEVIATION",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "Temperature reading has been consistently higher than ambient reference over the past hour, indicating a potential issue with the sensor's accuracy. Further investigation is required to determine the cause of the discrepancy.",
+    "diagnostic_probe": {
+      "test_name": "calibration_loop_check",
+      "result": "Zero-point offset +18.4 C against reference RTD probe"
+    },
+    "ground_truth": {
+      "device": "TempSensor-A04",
+      "root_cause": "sensor_drift",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    }
+  },
+  {
+    "episode_id": "sensor_drift_occ02",
+    "device": "TempSensor-A02",
+    "category": "instrumentation",
+    "alert": "ALM-302: SIGNAL_OFFSET_DEVIATION reported on TempSensor-A02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        22.81,
+        25.72,
+        29.71,
+        32.31,
+        36.03,
+        38.56,
+        42.15,
+        45.5
+      ],
+      "ambient_ref_c": [
+        25.93,
+        25.54,
+        25.18,
+        24.92,
+        24.55,
+        24.17,
+        23.78,
+        23.5
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "ambient_ref_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "TempSensor-A02",
+        "code": "ALM-302: SIGNAL_OFFSET_DEVIATION",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "Temperature readings from TempSensor-A02 have been consistently higher than expected, with a current reading of 45.5\u00b0C, indicating a potential calibration issue.",
+    "diagnostic_probe": {
+      "test_name": "calibration_loop_check",
+      "result": "Zero-point offset +18.4 C against reference RTD probe"
+    },
+    "ground_truth": {
+      "device": "TempSensor-A02",
+      "root_cause": "sensor_drift",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    }
+  },
+  {
+    "episode_id": "network_congestion_occ04",
+    "device": "Gateway-B04",
+    "category": "communication",
+    "alert": "ALM-401: TELEMETRY_PACKET_DROP reported on Gateway-B04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "packet_loss_pct": [
+        0.26,
+        3.81,
+        7.72,
+        11.34,
+        16.44,
+        19.32,
+        23.79,
+        27.5
+      ],
+      "latency_ms": [
+        14.87,
+        66.27,
+        134.52,
+        204.55,
+        288.46,
+        346.45,
+        401.69,
+        475.0
+      ]
+    },
+    "units": {
+      "packet_loss_pct": "%",
+      "latency_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Gateway-B04",
+        "code": "ALM-401: TELEMETRY_PACKET_DROP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Gateway-B04",
+        "code": "ALM-403: BROKER_QUEUE_BACKLOG",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Packet loss and latency increasing on Gateway-B04, with 27.5% packet loss and 475ms latency. Buffer appears to be overflowing, causing system to slow down.",
+    "diagnostic_probe": {
+      "test_name": "network_ping_and_buffer",
+      "result": "TX ring buffer 96% full; burst traffic exceeding bandwidth"
+    },
+    "ground_truth": {
+      "device": "Gateway-B04",
+      "root_cause": "network_congestion",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    }
+  },
+  {
+    "episode_id": "valve_stuck_closed_occ03",
+    "device": "Valve-C03",
+    "category": "actuator",
+    "alert": "ALM-701: VALVE_POSITION_MISMATCH reported on Valve-C03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "flow_rate_lpm": [
+        51.3,
+        51.25,
+        50.42,
+        50.74,
+        1.13,
+        0.58,
+        0.0,
+        0.0
+      ],
+      "actuator_current_ma": [
+        7.94,
+        7.78,
+        8.29,
+        8.11,
+        19.29,
+        19.77,
+        19.59,
+        19.5
+      ]
+    },
+    "units": {
+      "flow_rate_lpm": "L/min",
+      "actuator_current_ma": "mA"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Valve-C03",
+        "code": "ALM-701: VALVE_POSITION_MISMATCH",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Valve-C03",
+        "code": "ALM-704: ZERO_DOWNSTREAM_FLOW",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Valve-C03 has failed to open, resulting in zero downstream flow. Actuator current is steady at 19.5mA, indicating a potential mechanical issue.",
+    "diagnostic_probe": {
+      "test_name": "valve_stroke_test",
+      "result": "Commanded 80% open; feedback stem position stuck at 4%"
+    },
+    "ground_truth": {
+      "device": "Valve-C03",
+      "root_cause": "valve_stuck_closed",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    }
+  },
+  {
+    "episode_id": "loose_wiring_terminal_occ04",
+    "device": "SensorNode-C04",
+    "category": "electrical",
+    "alert": "ALM-310: INTERMITTENT_OPEN_CIRCUIT reported on SensorNode-C04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "signal_noise_mv": [
+        5.52,
+        11.86,
+        21.0,
+        27.17,
+        34.72,
+        44.63,
+        52.63,
+        60.0
+      ],
+      "packet_loss_pct": [
+        0.59,
+        2.13,
+        3.64,
+        4.82,
+        6.07,
+        7.88,
+        9.19,
+        10.5
+      ]
+    },
+    "units": {
+      "signal_noise_mv": "mV",
+      "packet_loss_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "SensorNode-C04",
+        "code": "ALM-310: INTERMITTENT_OPEN_CIRCUIT",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "SensorNode-C04",
+        "code": "ALM-314: CRC_FRAMING_ERRORS",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "SensorNode-C04 experiencing intermittent communication issues with increasing signal noise and packet loss. Further investigation is required to determine the root cause of the problem.",
+    "diagnostic_probe": {
+      "test_name": "continuity_and_ripple_test",
+      "result": "Intermittent impedance spikes on RS-485 terminal B"
+    },
+    "ground_truth": {
+      "device": "SensorNode-C04",
+      "root_cause": "loose_wiring_terminal",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  },
+  {
+    "episode_id": "clogged_filter_occ05",
+    "device": "FilterUnit-B05",
+    "category": "hydraulic",
+    "alert": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE reported on FilterUnit-B05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "differential_pressure_bar": [
+        0.31,
+        0.7,
+        0.94,
+        1.23,
+        1.63,
+        1.91,
+        2.26,
+        2.55
+      ],
+      "flow_rate_lpm": [
+        51.67,
+        47.37,
+        43.04,
+        38.4,
+        34.88,
+        30.17,
+        26.61,
+        22.1
+      ]
+    },
+    "units": {
+      "differential_pressure_bar": "bar",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "FilterUnit-B05",
+        "code": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "FilterUnit-B05 showing increasing differential pressure and decreasing flow rate, indicating potential restriction in fluid flow. Further investigation is required to determine the cause of this trend.",
+    "diagnostic_probe": {
+      "test_name": "dp_transducer_check",
+      "result": "Inlet 6.3 bar vs outlet 3.7 bar across primary mesh"
+    },
+    "ground_truth": {
+      "device": "FilterUnit-B05",
+      "root_cause": "clogged_filter",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    }
+  },
+  {
+    "episode_id": "sensor_drift_occ01",
+    "device": "TempSensor-C01",
+    "category": "instrumentation",
+    "alert": "ALM-302: SIGNAL_OFFSET_DEVIATION reported on TempSensor-C01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        22.67,
+        26.56,
+        29.04,
+        32.74,
+        36.33,
+        38.7,
+        42.03,
+        45.5
+      ],
+      "ambient_ref_c": [
+        21.42,
+        21.73,
+        22.02,
+        22.32,
+        22.57,
+        22.85,
+        23.22,
+        23.5
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "ambient_ref_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "TempSensor-C01",
+        "code": "ALM-302: SIGNAL_OFFSET_DEVIATION",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "Temperature reading deviating from expected values, with a growing discrepancy between actual and ambient reference temperatures. Investigating possible calibration or equipment issue.",
+    "diagnostic_probe": {
+      "test_name": "calibration_loop_check",
+      "result": "Zero-point offset +18.4 C against reference RTD probe"
+    },
+    "ground_truth": {
+      "device": "TempSensor-C01",
+      "root_cause": "sensor_drift",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    }
+  },
+  {
+    "episode_id": "network_congestion_occ03",
+    "device": "Gateway-C03",
+    "category": "communication",
+    "alert": "ALM-401: TELEMETRY_PACKET_DROP reported on Gateway-C03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "packet_loss_pct": [
+        0.33,
+        4.32,
+        8.55,
+        11.72,
+        16.42,
+        20.19,
+        23.9,
+        27.5
+      ],
+      "latency_ms": [
+        2.89,
+        90.86,
+        137.76,
+        202.26,
+        284.45,
+        352.33,
+        407.07,
+        485.0
+      ]
+    },
+    "units": {
+      "packet_loss_pct": "%",
+      "latency_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Gateway-C03",
+        "code": "ALM-401: TELEMETRY_PACKET_DROP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Gateway-C03",
+        "code": "ALM-403: BROKER_QUEUE_BACKLOG",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Gateway-C03 experiencing packet loss and increased latency, with 27.5% packet loss and 485ms latency. Telemetry transmission issues persist, affecting system performance.",
+    "diagnostic_probe": {
+      "test_name": "network_ping_and_buffer",
+      "result": "TX ring buffer 96% full; burst traffic exceeding bandwidth"
+    },
+    "ground_truth": {
+      "device": "Gateway-C03",
+      "root_cause": "network_congestion",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    }
+  },
+  {
+    "episode_id": "overheating_pump_occ05",
+    "device": "Pump-C05",
+    "category": "thermal",
+    "alert": "ALM-201: PUMP_OVERTEMP reported on Pump-C05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        53.37,
+        60.76,
+        67.31,
+        74.63,
+        81.51,
+        86.97,
+        96.47,
+        102.5
+      ],
+      "flow_rate_lpm": [
+        52.55,
+        47.32,
+        43.33,
+        37.39,
+        33.37,
+        28.27,
+        22.99,
+        18.2
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-C05",
+        "code": "ALM-201: PUMP_OVERTEMP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-C05",
+        "code": "ALM-205: LOW_FLOW_WARNING",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Pump-C05 is experiencing a gradual temperature increase, with current temperature at 102.5\u00b0C, accompanied by a decrease in flow rate to 18.2 lpm.",
+    "diagnostic_probe": {
+      "test_name": "thermal_and_flow_check",
+      "result": "Coolant return delta-T critical; partial impeller obstruction"
+    },
+    "ground_truth": {
+      "device": "Pump-C05",
+      "root_cause": "overheating_pump",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    }
+  },
+  {
+    "episode_id": "network_congestion_occ05",
+    "device": "Gateway-D05",
+    "category": "communication",
+    "alert": "ALM-401: TELEMETRY_PACKET_DROP reported on Gateway-D05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "packet_loss_pct": [
+        0.13,
+        5.05,
+        8.02,
+        11.47,
+        15.25,
+        19.52,
+        23.26,
+        27.5
+      ],
+      "latency_ms": [
+        29.44,
+        89.66,
+        153.81,
+        205.89,
+        288.63,
+        343.93,
+        410.35,
+        475.0
+      ]
+    },
+    "units": {
+      "packet_loss_pct": "%",
+      "latency_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Gateway-D05",
+        "code": "ALM-401: TELEMETRY_PACKET_DROP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Gateway-D05",
+        "code": "ALM-403: BROKER_QUEUE_BACKLOG",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Observing increasing packet loss and latency on Gateway-D05, with packet loss percentage rising to 27.5%. Latency is currently at 475ms, indicating a significant degradation in communication performance.",
+    "diagnostic_probe": {
+      "test_name": "network_ping_and_buffer",
+      "result": "TX ring buffer 96% full; burst traffic exceeding bandwidth"
+    },
+    "ground_truth": {
+      "device": "Gateway-D05",
+      "root_cause": "network_congestion",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    }
+  },
+  {
+    "episode_id": "plc_memory_leak_occ02",
+    "device": "PLC-A02",
+    "category": "software",
+    "alert": "ALM-512: PLC_RAM_CRITICAL reported on PLC-A02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "memory_usage_pct": [
+        30.23,
+        38.15,
+        48.16,
+        55.89,
+        63.55,
+        74.5,
+        82.43,
+        92.5
+      ],
+      "scan_cycle_ms": [
+        4.31,
+        20.72,
+        37.7,
+        49.05,
+        67.19,
+        82.77,
+        97.79,
+        110.0
+      ]
+    },
+    "units": {
+      "memory_usage_pct": "%",
+      "scan_cycle_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-A02",
+        "code": "ALM-512: PLC_RAM_CRITICAL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-A02",
+        "code": "ALM-515: SCAN_CYCLE_OVERRUN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "PLC-A02 experiencing slow scan cycles and high memory usage, indicating potential performance degradation. Memory usage is currently at 92.5% and scan cycles are taking 110ms.",
+    "diagnostic_probe": {
+      "test_name": "runtime_heap_dump",
+      "result": "4,120 unfreed Modbus TCP session handles in heap"
+    },
+    "ground_truth": {
+      "device": "PLC-A02",
+      "root_cause": "plc_memory_leak",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    }
+  },
+  {
+    "episode_id": "plc_memory_leak_occ03",
+    "device": "PLC-B03",
+    "category": "software",
+    "alert": "ALM-512: PLC_RAM_CRITICAL reported on PLC-B03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "memory_usage_pct": [
+        32.43,
+        38.0,
+        49.6,
+        56.78,
+        64.91,
+        74.14,
+        82.61,
+        92.5
+      ],
+      "scan_cycle_ms": [
+        9.07,
+        23.12,
+        35.03,
+        50.89,
+        63.77,
+        82.36,
+        96.8,
+        110.0
+      ]
+    },
+    "units": {
+      "memory_usage_pct": "%",
+      "scan_cycle_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-B03",
+        "code": "ALM-512: PLC_RAM_CRITICAL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-B03",
+        "code": "ALM-515: SCAN_CYCLE_OVERRUN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Memory usage continues to rise, now at 92.5%, causing scan cycle time to increase to 110ms. Scan rate is falling behind schedule.",
+    "diagnostic_probe": {
+      "test_name": "runtime_heap_dump",
+      "result": "4,120 unfreed Modbus TCP session handles in heap"
+    },
+    "ground_truth": {
+      "device": "PLC-B03",
+      "root_cause": "plc_memory_leak",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    }
+  },
+  {
+    "episode_id": "bearing_wear_occ05",
+    "device": "Motor-D05",
+    "category": "mechanical",
+    "alert": "ALM-101: HIGH_VIBRATION reported on Motor-D05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "vibration_mm_s": [
+        1.75,
+        2.82,
+        3.79,
+        5.1,
+        5.96,
+        7.1,
+        8.27,
+        9.2
+      ],
+      "temperature_c": [
+        58.79,
+        61.42,
+        63.86,
+        65.72,
+        68.71,
+        70.45,
+        72.67,
+        75.5
+      ]
+    },
+    "units": {
+      "vibration_mm_s": "mm/s",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Motor-D05",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Motor-D05",
+        "code": "ALM-104: BEARING_ACOUSTIC_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Motor-D05 is experiencing increasing vibration and elevated temperature, indicating potential mechanical issues that require further investigation. Vibration levels at 9.2 mm/s and temperature at 75.5\u00b0C are above normal ranges.",
+    "diagnostic_probe": {
+      "test_name": "vibration_spectrum",
+      "result": "High-frequency outer-race harmonics detected at 3.2 kHz"
+    },
+    "ground_truth": {
+      "device": "Motor-D05",
+      "root_cause": "bearing_wear",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    }
+  },
+  {
+    "episode_id": "overheating_pump_occ02",
+    "device": "Pump-D02",
+    "category": "thermal",
+    "alert": "ALM-201: PUMP_OVERTEMP reported on Pump-D02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        57.03,
+        56.29,
+        56.4,
+        56.25,
+        99.98,
+        100.61,
+        100.07,
+        100.0
+      ],
+      "flow_rate_lpm": [
+        46.38,
+        45.94,
+        47.05,
+        46.24,
+        19.63,
+        20.72,
+        20.28,
+        20.0
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-D02",
+        "code": "ALM-201: PUMP_OVERTEMP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-D02",
+        "code": "ALM-205: LOW_FLOW_WARNING",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Temperature on Pump-D02 has spiked to 100\u00b0C and flow rate has dropped to 20LPM, indicating a potential cooling issue. Further investigation is required to determine the cause of the sudden temperature increase.",
+    "diagnostic_probe": {
+      "test_name": "thermal_and_flow_check",
+      "result": "Coolant return delta-T critical; partial impeller obstruction"
+    },
+    "ground_truth": {
+      "device": "Pump-D02",
+      "root_cause": "overheating_pump",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    }
+  },
+  {
+    "episode_id": "bearing_wear_occ01",
+    "device": "Motor-B01",
+    "category": "mechanical",
+    "alert": "ALM-101: HIGH_VIBRATION reported on Motor-B01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "vibration_mm_s": [
+        1.99,
+        3.68,
+        5.1,
+        6.14,
+        7.48,
+        8.91,
+        10.83,
+        11.99
+      ],
+      "temperature_c": [
+        47.68,
+        52.55,
+        56.79,
+        62.34,
+        66.42,
+        71.24,
+        75.72,
+        80.49
+      ]
+    },
+    "units": {
+      "vibration_mm_s": "mm/s",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Motor-B01",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Motor-B01",
+        "code": "ALM-104: BEARING_ACOUSTIC_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Motor-B01 is exhibiting increasing vibration levels and bearing acoustic warnings, indicating potential mechanical issues that require further investigation to prevent equipment failure.",
+    "diagnostic_probe": {
+      "test_name": "vibration_spectrum",
+      "result": "High-frequency outer-race harmonics detected at 3.2 kHz"
+    },
+    "ground_truth": {
+      "device": "Motor-B01",
+      "root_cause": "bearing_wear",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    }
+  },
+  {
+    "episode_id": "coolant_leak_occ01",
+    "device": "Chiller-D01",
+    "category": "thermal",
+    "alert": "ALM-901: LOW_COOLANT_LEVEL reported on Chiller-D01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "coolant_level_pct": [
+        83.38,
+        73.62,
+        66.57,
+        60.55,
+        53.06,
+        45.0,
+        39.26,
+        30.5
+      ],
+      "temperature_c": [
+        16.33,
+        19.07,
+        23.28,
+        25.31,
+        28.96,
+        32.67,
+        35.48,
+        38.2
+      ]
+    },
+    "units": {
+      "coolant_level_pct": "%",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Chiller-D01",
+        "code": "ALM-901: LOW_COOLANT_LEVEL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Chiller-D01",
+        "code": "ALM-904: CHILLER_DISCHARGE_HIGH",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Chiller-D01 coolant level is decreasing rapidly, currently at 30.5%, while discharge temperature is increasing to 38.2\u00b0C. Investigating possible causes for the system's reduced cooling efficiency.",
+    "diagnostic_probe": {
+      "test_name": "loop_pressure_decay",
+      "result": "Reservoir dropping 1.8%/min; pressure decay confirmed"
+    },
+    "ground_truth": {
+      "device": "Chiller-D01",
+      "root_cause": "coolant_leak",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    }
+  },
+  {
+    "episode_id": "overheating_pump_occ01",
+    "device": "Pump-B01",
+    "category": "thermal",
+    "alert": "ALM-201: PUMP_OVERTEMP reported on Pump-B01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        47.75,
+        54.33,
+        63.31,
+        69.74,
+        78.27,
+        83.74,
+        93.47,
+        100.5
+      ],
+      "flow_rate_lpm": [
+        51.87,
+        46.6,
+        43.03,
+        38.16,
+        33.38,
+        29.56,
+        24.89,
+        20.2
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-B01",
+        "code": "ALM-201: PUMP_OVERTEMP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-B01",
+        "code": "ALM-205: LOW_FLOW_WARNING",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Temperature reading on Pump-B01 has exceeded normal range, while flow rate has decreased. Monitoring closely for further degradation.",
+    "diagnostic_probe": {
+      "test_name": "thermal_and_flow_check",
+      "result": "Coolant return delta-T critical; partial impeller obstruction"
+    },
+    "ground_truth": {
+      "device": "Pump-B01",
+      "root_cause": "overheating_pump",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    }
+  },
+  {
+    "episode_id": "valve_stuck_closed_occ02",
+    "device": "Valve-B02",
+    "category": "actuator",
+    "alert": "ALM-701: VALVE_POSITION_MISMATCH reported on Valve-B02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "flow_rate_lpm": [
+        50.12,
+        52.23,
+        50.32,
+        52.33,
+        0.21,
+        1.8,
+        0.93,
+        1.2
+      ],
+      "actuator_current_ma": [
+        7.86,
+        8.49,
+        8.34,
+        8.01,
+        20.08,
+        19.65,
+        20.3,
+        20.0
+      ]
+    },
+    "units": {
+      "flow_rate_lpm": "L/min",
+      "actuator_current_ma": "mA"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Valve-B02",
+        "code": "ALM-701: VALVE_POSITION_MISMATCH",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Valve-B02",
+        "code": "ALM-704: ZERO_DOWNSTREAM_FLOW",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Valve-B02 is not opening as expected, resulting in near zero flow rate. Actuator current is increasing, indicating a possible issue with the valve's operation.",
+    "diagnostic_probe": {
+      "test_name": "valve_stroke_test",
+      "result": "Commanded 80% open; feedback stem position stuck at 4%"
+    },
+    "ground_truth": {
+      "device": "Valve-B02",
+      "root_cause": "valve_stuck_closed",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    }
+  },
+  {
+    "episode_id": "clogged_filter_occ03",
+    "device": "FilterUnit-B03",
+    "category": "hydraulic",
+    "alert": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE reported on FilterUnit-B03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "differential_pressure_bar": [
+        0.2,
+        0.48,
+        0.84,
+        1.17,
+        1.5,
+        1.83,
+        2.14,
+        2.55
+      ],
+      "flow_rate_lpm": [
+        52.92,
+        48.25,
+        44.64,
+        39.55,
+        34.85,
+        30.18,
+        24.32,
+        20.5
+      ]
+    },
+    "units": {
+      "differential_pressure_bar": "bar",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "FilterUnit-B03",
+        "code": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "FilterUnit-B03 is showing a steady increase in differential pressure and a corresponding decrease in flow rate, indicating a gradual reduction in filter capacity.",
+    "diagnostic_probe": {
+      "test_name": "dp_transducer_check",
+      "result": "Inlet 6.3 bar vs outlet 3.7 bar across primary mesh"
+    },
+    "ground_truth": {
+      "device": "FilterUnit-B03",
+      "root_cause": "clogged_filter",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    }
+  },
+  {
+    "episode_id": "valve_stuck_closed_occ01",
+    "device": "Valve-B01",
+    "category": "actuator",
+    "alert": "ALM-701: VALVE_POSITION_MISMATCH reported on Valve-B01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "flow_rate_lpm": [
+        46.51,
+        42.21,
+        35.17,
+        26.53,
+        19.87,
+        14.66,
+        8.89,
+        1.2
+      ],
+      "actuator_current_ma": [
+        11.16,
+        12.5,
+        14.08,
+        15.03,
+        16.54,
+        17.71,
+        18.9,
+        20.0
+      ]
+    },
+    "units": {
+      "flow_rate_lpm": "L/min",
+      "actuator_current_ma": "mA"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Valve-B01",
+        "code": "ALM-701: VALVE_POSITION_MISMATCH",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Valve-B01",
+        "code": "ALM-704: ZERO_DOWNSTREAM_FLOW",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Actuator current is increasing while flow rate is decreasing, indicating a potential issue with valve operation. Further investigation is required to determine the cause of this trend.",
+    "diagnostic_probe": {
+      "test_name": "valve_stroke_test",
+      "result": "Commanded 80% open; feedback stem position stuck at 4%"
+    },
+    "ground_truth": {
+      "device": "Valve-B01",
+      "root_cause": "valve_stuck_closed",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    }
+  },
+  {
+    "episode_id": "power_supply_sag_occ03",
+    "device": "PowerNode-D03",
+    "category": "electrical",
+    "alert": "ALM-801: DC_BUS_UNDERVOLTAGE reported on PowerNode-D03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "bus_voltage_v": [
+        24.05,
+        23.39,
+        22.84,
+        22.08,
+        21.19,
+        20.56,
+        19.9,
+        19.1
+      ],
+      "current_draw_a": [
+        3.15,
+        3.79,
+        4.12,
+        4.65,
+        5.15,
+        5.77,
+        6.28,
+        6.7
+      ]
+    },
+    "units": {
+      "bus_voltage_v": "V",
+      "current_draw_a": "A"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PowerNode-D03",
+        "code": "ALM-801: DC_BUS_UNDERVOLTAGE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PowerNode-D03",
+        "code": "ALM-803: BROWNOUT_RESET_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Device is experiencing intermittent brownout conditions, with bus voltage dropping to 19.1V and current draw increasing to 6.7A. Performance is affected, but no immediate shutdown reported.",
+    "diagnostic_probe": {
+      "test_name": "power_quality_trace",
+      "result": "24V rail dipping to 18.4V under load switching"
+    },
+    "ground_truth": {
+      "device": "PowerNode-D03",
+      "root_cause": "power_supply_sag",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    }
+  },
+  {
+    "episode_id": "sensor_drift_occ05",
+    "device": "TempSensor-A05",
+    "category": "instrumentation",
+    "alert": "ALM-302: SIGNAL_OFFSET_DEVIATION reported on TempSensor-A05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        22.02,
+        24.02,
+        27.97,
+        29.93,
+        32.66,
+        36.77,
+        39.07,
+        42.0
+      ],
+      "ambient_ref_c": [
+        25.13,
+        24.8,
+        24.52,
+        24.16,
+        23.91,
+        23.56,
+        23.36,
+        23.0
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "ambient_ref_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "TempSensor-A05",
+        "code": "ALM-302: SIGNAL_OFFSET_DEVIATION",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "Temperature readings have been consistently higher than expected, with a steady increase over the past few shifts. Further investigation is needed to determine the cause of this deviation.",
+    "diagnostic_probe": {
+      "test_name": "calibration_loop_check",
+      "result": "Zero-point offset +18.4 C against reference RTD probe"
+    },
+    "ground_truth": {
+      "device": "TempSensor-A05",
+      "root_cause": "sensor_drift",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    }
+  },
+  {
+    "episode_id": "valve_stuck_closed_occ04",
+    "device": "Valve-C04",
+    "category": "actuator",
+    "alert": "ALM-701: VALVE_POSITION_MISMATCH reported on Valve-C04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "flow_rate_lpm": [
+        47.38,
+        48.35,
+        49.3,
+        47.15,
+        0.95,
+        1.11,
+        0.0,
+        0.0
+      ],
+      "actuator_current_ma": [
+        12.16,
+        12.24,
+        11.93,
+        11.96,
+        19.5,
+        19.45,
+        19.56,
+        19.6
+      ]
+    },
+    "units": {
+      "flow_rate_lpm": "L/min",
+      "actuator_current_ma": "mA"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Valve-C04",
+        "code": "ALM-701: VALVE_POSITION_MISMATCH",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Valve-C04",
+        "code": "ALM-704: ZERO_DOWNSTREAM_FLOW",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Actuator C04 not opening, flow rate dropped to zero. Actuator current remains steady at 19.6mA, indicating a possible mechanical issue.",
+    "diagnostic_probe": {
+      "test_name": "valve_stroke_test",
+      "result": "Commanded 80% open; feedback stem position stuck at 4%"
+    },
+    "ground_truth": {
+      "device": "Valve-C04",
+      "root_cause": "valve_stuck_closed",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    }
+  },
+  {
+    "episode_id": "overheating_pump_occ03",
+    "device": "Pump-D03",
+    "category": "thermal",
+    "alert": "ALM-201: PUMP_OVERTEMP reported on Pump-D03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        49.11,
+        54.89,
+        63.2,
+        68.47,
+        78.09,
+        84.26,
+        90.75,
+        98.5
+      ],
+      "flow_rate_lpm": [
+        46.95,
+        42.38,
+        39.69,
+        35.47,
+        31.2,
+        28.08,
+        24.13,
+        20.2
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-D03",
+        "code": "ALM-201: PUMP_OVERTEMP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-D03",
+        "code": "ALM-205: LOW_FLOW_WARNING",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Pump-D03 is showing a persistent high temperature reading (98.5\u00b0C) and a low flow rate (20.2 lpm), indicating a potential issue with its motor.",
+    "diagnostic_probe": {
+      "test_name": "thermal_and_flow_check",
+      "result": "Coolant return delta-T critical; partial impeller obstruction"
+    },
+    "ground_truth": {
+      "device": "Pump-D03",
+      "root_cause": "overheating_pump",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    }
+  },
+  {
+    "episode_id": "network_congestion_occ02",
+    "device": "Gateway-C02",
+    "category": "communication",
+    "alert": "ALM-401: TELEMETRY_PACKET_DROP reported on Gateway-C02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "packet_loss_pct": [
+        0.28,
+        5.11,
+        9.07,
+        11.59,
+        15.26,
+        20.02,
+        24.15,
+        27.5
+      ],
+      "latency_ms": [
+        4.14,
+        78.83,
+        134.02,
+        204.16,
+        278.91,
+        345.94,
+        406.58,
+        482.0
+      ]
+    },
+    "units": {
+      "packet_loss_pct": "%",
+      "latency_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Gateway-C02",
+        "code": "ALM-401: TELEMETRY_PACKET_DROP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Gateway-C02",
+        "code": "ALM-403: BROKER_QUEUE_BACKLOG",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Gateway-C02 is experiencing packet loss and increased latency, with 27.5% packet loss and 482ms latency. Telemetry packets are being dropped, causing system instability.",
+    "diagnostic_probe": {
+      "test_name": "network_ping_and_buffer",
+      "result": "TX ring buffer 96% full; burst traffic exceeding bandwidth"
+    },
+    "ground_truth": {
+      "device": "Gateway-C02",
+      "root_cause": "network_congestion",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    }
+  },
+  {
+    "episode_id": "bearing_wear_occ02",
+    "device": "Motor-A02",
+    "category": "mechanical",
+    "alert": "ALM-101: HIGH_VIBRATION reported on Motor-A02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "vibration_mm_s": [
+        1.16,
+        2.89,
+        3.86,
+        5.28,
+        6.57,
+        7.66,
+        9.04,
+        10.2
+      ],
+      "temperature_c": [
+        59.55,
+        61.68,
+        64.07,
+        66.39,
+        68.65,
+        71.07,
+        73.35,
+        75.5
+      ]
+    },
+    "units": {
+      "vibration_mm_s": "mm/s",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Motor-A02",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Motor-A02",
+        "code": "ALM-104: BEARING_ACOUSTIC_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Motor-A02 exhibiting elevated vibration levels (10.2 mm/s) and rising temperature (75.5\u00b0C), indicating potential mechanical component degradation and reduced bearing performance.",
+    "diagnostic_probe": {
+      "test_name": "vibration_spectrum",
+      "result": "High-frequency outer-race harmonics detected at 3.2 kHz"
+    },
+    "ground_truth": {
+      "device": "Motor-A02",
+      "root_cause": "bearing_wear",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    }
+  },
+  {
+    "episode_id": "misconfigured_threshold_occ02",
+    "device": "PLC-A02",
+    "category": "configuration",
+    "alert": "ALM-501: FALSE_HIGH_PRESSURE_TRIP reported on PLC-A02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "pressure_bar": [
+        5.98,
+        6.04,
+        6.05,
+        5.97,
+        6.02,
+        5.95,
+        6.0,
+        6.0
+      ],
+      "cpu_load_pct": [
+        19.49,
+        20.77,
+        22.32,
+        23.39,
+        24.66,
+        25.9,
+        27.31,
+        28.5
+      ]
+    },
+    "units": {
+      "pressure_bar": "bar",
+      "cpu_load_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-A02",
+        "code": "ALM-501: FALSE_HIGH_PRESSURE_TRIP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-A02",
+        "code": "ALM-509: CONFIG_CHECKSUM_CHANGED",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Pressure readings have been consistently above normal, while CPU load is also elevated. Device performance appears to be deteriorating, with potential impact on accuracy.",
+    "diagnostic_probe": {
+      "test_name": "config_audit",
+      "result": "High-alarm setpoint altered from 7.5 bar to 5.5 bar"
+    },
+    "ground_truth": {
+      "device": "PLC-A02",
+      "root_cause": "misconfigured_threshold",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    }
+  },
+  {
+    "episode_id": "loose_wiring_terminal_occ03",
+    "device": "SensorNode-B03",
+    "category": "electrical",
+    "alert": "ALM-310: INTERMITTENT_OPEN_CIRCUIT reported on SensorNode-B03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "signal_noise_mv": [
+        1.78,
+        8.97,
+        18.79,
+        27.44,
+        36.18,
+        41.85,
+        51.74,
+        60.2
+      ],
+      "packet_loss_pct": [
+        0.49,
+        1.72,
+        3.33,
+        4.42,
+        6.37,
+        7.47,
+        8.94,
+        10.5
+      ]
+    },
+    "units": {
+      "signal_noise_mv": "mV",
+      "packet_loss_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "SensorNode-B03",
+        "code": "ALM-310: INTERMITTENT_OPEN_CIRCUIT",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "SensorNode-B03",
+        "code": "ALM-314: CRC_FRAMING_ERRORS",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Observed increasing signal noise and packet loss on SensorNode-B03, with intermittent open circuit and CRC framing errors. Signal noise has reached 60.2mV with 10.5% packet loss.",
+    "diagnostic_probe": {
+      "test_name": "continuity_and_ripple_test",
+      "result": "Intermittent impedance spikes on RS-485 terminal B"
+    },
+    "ground_truth": {
+      "device": "SensorNode-B03",
+      "root_cause": "loose_wiring_terminal",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  },
+  {
+    "episode_id": "loose_wiring_terminal_occ01",
+    "device": "SensorNode-A01",
+    "category": "electrical",
+    "alert": "ALM-310: INTERMITTENT_OPEN_CIRCUIT reported on SensorNode-A01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "signal_noise_mv": [
+        4.01,
+        14.8,
+        22.53,
+        33.98,
+        43.07,
+        53.05,
+        60.99,
+        70.5
+      ],
+      "packet_loss_pct": [
+        0.75,
+        1.85,
+        3.36,
+        4.91,
+        6.18,
+        7.4,
+        8.94,
+        10.2
+      ]
+    },
+    "units": {
+      "signal_noise_mv": "mV",
+      "packet_loss_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "SensorNode-A01",
+        "code": "ALM-310: INTERMITTENT_OPEN_CIRCUIT",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "SensorNode-A01",
+        "code": "ALM-314: CRC_FRAMING_ERRORS",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "SensorNode-A01 experiencing intermittent connectivity issues with increasing signal noise (70.5mV) and packet loss (10.2%) over time, indicating potential hardware or cabling issues.",
+    "diagnostic_probe": {
+      "test_name": "continuity_and_ripple_test",
+      "result": "Intermittent impedance spikes on RS-485 terminal B"
+    },
+    "ground_truth": {
+      "device": "SensorNode-A01",
+      "root_cause": "loose_wiring_terminal",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  },
+  {
+    "episode_id": "misconfigured_threshold_occ03",
+    "device": "PLC-D03",
+    "category": "configuration",
+    "alert": "ALM-501: FALSE_HIGH_PRESSURE_TRIP reported on PLC-D03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "pressure_bar": [
+        6.28,
+        6.31,
+        6.32,
+        6.21,
+        6.21,
+        6.23,
+        6.15,
+        6.15
+      ],
+      "cpu_load_pct": [
+        28.71,
+        29.25,
+        29.88,
+        30.33,
+        30.86,
+        31.5,
+        32.03,
+        32.5
+      ]
+    },
+    "units": {
+      "pressure_bar": "bar",
+      "cpu_load_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-D03",
+        "code": "ALM-501: FALSE_HIGH_PRESSURE_TRIP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-D03",
+        "code": "ALM-509: CONFIG_CHECKSUM_CHANGED",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Pressure alarm triggered at 6.15 bar, exceeding normal operating range. Pressure sensor threshold appears to be drifting upwards, causing frequent false alarms.",
+    "diagnostic_probe": {
+      "test_name": "config_audit",
+      "result": "High-alarm setpoint altered from 7.5 bar to 5.5 bar"
+    },
+    "ground_truth": {
+      "device": "PLC-D03",
+      "root_cause": "misconfigured_threshold",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    }
+  },
+  {
+    "episode_id": "misconfigured_threshold_occ04",
+    "device": "PLC-C04",
+    "category": "configuration",
+    "alert": "ALM-501: FALSE_HIGH_PRESSURE_TRIP reported on PLC-C04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "pressure_bar": [
+        6.33,
+        6.35,
+        6.25,
+        6.25,
+        6.21,
+        6.19,
+        6.17,
+        6.1
+      ],
+      "cpu_load_pct": [
+        20.28,
+        21.28,
+        22.72,
+        23.7,
+        24.97,
+        26.26,
+        27.29,
+        28.5
+      ]
+    },
+    "units": {
+      "pressure_bar": "bar",
+      "cpu_load_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-C04",
+        "code": "ALM-501: FALSE_HIGH_PRESSURE_TRIP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-C04",
+        "code": "ALM-509: CONFIG_CHECKSUM_CHANGED",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Pressure sensor alarm triggered at 6.1 bar, while CPU load is steadily increasing. Investigating possible configuration issues affecting system stability.",
+    "diagnostic_probe": {
+      "test_name": "config_audit",
+      "result": "High-alarm setpoint altered from 7.5 bar to 5.5 bar"
+    },
+    "ground_truth": {
+      "device": "PLC-C04",
+      "root_cause": "misconfigured_threshold",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    }
+  },
+  {
+    "episode_id": "pump_cavitation_occ05",
+    "device": "Pump-A05",
+    "category": "hydraulic",
+    "alert": "ALM-210: LOW_SUCTION_PRESSURE reported on Pump-A05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "suction_pressure_bar": [
+        2.29,
+        2.01,
+        1.77,
+        1.56,
+        1.24,
+        1.04,
+        0.77,
+        0.5
+      ],
+      "vibration_mm_s": [
+        0.87,
+        1.95,
+        2.94,
+        3.91,
+        5.0,
+        5.95,
+        7.24,
+        8.2
+      ]
+    },
+    "units": {
+      "suction_pressure_bar": "bar",
+      "vibration_mm_s": "mm/s"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-A05",
+        "code": "ALM-210: LOW_SUCTION_PRESSURE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-A05",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Suction pressure continues to drop, with latest reading at 0.5 bar. Excessive vibration observed, with latest reading at 8.2 mm/s, indicating potential mechanical issue.",
+    "diagnostic_probe": {
+      "test_name": "acoustic_cavitation_scan",
+      "result": "Broadband vapor bubble implosion spikes on inlet side"
+    },
+    "ground_truth": {
+      "device": "Pump-A05",
+      "root_cause": "pump_cavitation",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    }
+  },
+  {
+    "episode_id": "plc_memory_leak_occ05",
+    "device": "PLC-B05",
+    "category": "software",
+    "alert": "ALM-512: PLC_RAM_CRITICAL reported on PLC-B05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "memory_usage_pct": [
+        42.05,
+        49.1,
+        55.64,
+        64.77,
+        70.6,
+        77.03,
+        83.97,
+        92.5
+      ],
+      "scan_cycle_ms": [
+        8.78,
+        24.41,
+        35.61,
+        54.82,
+        65.8,
+        80.16,
+        94.48,
+        110.2
+      ]
+    },
+    "units": {
+      "memory_usage_pct": "%",
+      "scan_cycle_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-B05",
+        "code": "ALM-512: PLC_RAM_CRITICAL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-B05",
+        "code": "ALM-515: SCAN_CYCLE_OVERRUN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Memory usage is consistently above 90% and scan cycle time is increasing, indicating potential performance degradation. Monitoring closely for further escalation.",
+    "diagnostic_probe": {
+      "test_name": "runtime_heap_dump",
+      "result": "4,120 unfreed Modbus TCP session handles in heap"
+    },
+    "ground_truth": {
+      "device": "PLC-B05",
+      "root_cause": "plc_memory_leak",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    }
+  },
+  {
+    "episode_id": "overheating_pump_occ04",
+    "device": "Pump-B04",
+    "category": "thermal",
+    "alert": "ALM-201: PUMP_OVERTEMP reported on Pump-B04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        59.11,
+        64.09,
+        69.0,
+        76.09,
+        81.7,
+        87.31,
+        92.8,
+        98.5
+      ],
+      "flow_rate_lpm": [
+        49.39,
+        44.68,
+        39.69,
+        36.04,
+        31.66,
+        27.56,
+        23.94,
+        20.2
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-B04",
+        "code": "ALM-201: PUMP_OVERTEMP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-B04",
+        "code": "ALM-205: LOW_FLOW_WARNING",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Temperature reading on Pump-B04 is consistently above normal, and flow rate is lower than expected. Monitoring for further degradation as this may indicate a developing motor issue.",
+    "diagnostic_probe": {
+      "test_name": "thermal_and_flow_check",
+      "result": "Coolant return delta-T critical; partial impeller obstruction"
+    },
+    "ground_truth": {
+      "device": "Pump-B04",
+      "root_cause": "overheating_pump",
+      "correct_action": "inspect_coolant_loop_and_clear_impeller_blockage"
+    }
+  },
+  {
+    "episode_id": "loose_wiring_terminal_occ02",
+    "device": "SensorNode-B02",
+    "category": "electrical",
+    "alert": "ALM-310: INTERMITTENT_OPEN_CIRCUIT reported on SensorNode-B02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "signal_noise_mv": [
+        2.88,
+        10.53,
+        19.06,
+        24.72,
+        34.06,
+        38.98,
+        46.78,
+        55.0
+      ],
+      "packet_loss_pct": [
+        0.54,
+        1.74,
+        3.3,
+        4.82,
+        6.05,
+        7.52,
+        8.66,
+        10.0
+      ]
+    },
+    "units": {
+      "signal_noise_mv": "mV",
+      "packet_loss_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "SensorNode-B02",
+        "code": "ALM-310: INTERMITTENT_OPEN_CIRCUIT",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "SensorNode-B02",
+        "code": "ALM-314: CRC_FRAMING_ERRORS",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "SensorNode-B02 experiencing intermittent open circuit and CRC framing errors. Signal noise is increasing, causing packet loss, indicating a potential issue with the node's connection to the network.",
+    "diagnostic_probe": {
+      "test_name": "continuity_and_ripple_test",
+      "result": "Intermittent impedance spikes on RS-485 terminal B"
+    },
+    "ground_truth": {
+      "device": "SensorNode-B02",
+      "root_cause": "loose_wiring_terminal",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  },
+  {
+    "episode_id": "power_supply_sag_occ05",
+    "device": "PowerNode-A05",
+    "category": "electrical",
+    "alert": "ALM-801: DC_BUS_UNDERVOLTAGE reported on PowerNode-A05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "bus_voltage_v": [
+        24.12,
+        23.41,
+        22.74,
+        22.01,
+        21.3,
+        20.4,
+        19.64,
+        18.9
+      ],
+      "current_draw_a": [
+        3.64,
+        4.17,
+        4.6,
+        4.96,
+        5.46,
+        5.82,
+        6.25,
+        6.7
+      ]
+    },
+    "units": {
+      "bus_voltage_v": "V",
+      "current_draw_a": "A"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PowerNode-A05",
+        "code": "ALM-801: DC_BUS_UNDERVOLTAGE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PowerNode-A05",
+        "code": "ALM-803: BROWNOUT_RESET_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Bus voltage trending low at 18.9V, with increasing current draw at 6.7A. Observing gradual decline in voltage, likely due to increased load on the electrical grid.",
+    "diagnostic_probe": {
+      "test_name": "power_quality_trace",
+      "result": "24V rail dipping to 18.4V under load switching"
+    },
+    "ground_truth": {
+      "device": "PowerNode-A05",
+      "root_cause": "power_supply_sag",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    }
+  },
+  {
+    "episode_id": "coolant_leak_occ02",
+    "device": "Chiller-B02",
+    "category": "thermal",
+    "alert": "ALM-901: LOW_COOLANT_LEVEL reported on Chiller-B02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "coolant_level_pct": [
+        94.9,
+        85.54,
+        79.79,
+        69.6,
+        60.5,
+        53.89,
+        43.27,
+        36.5
+      ],
+      "temperature_c": [
+        16.75,
+        19.69,
+        23.14,
+        26.07,
+        29.0,
+        32.32,
+        35.27,
+        38.2
+      ]
+    },
+    "units": {
+      "coolant_level_pct": "%",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Chiller-B02",
+        "code": "ALM-901: LOW_COOLANT_LEVEL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Chiller-B02",
+        "code": "ALM-904: CHILLER_DISCHARGE_HIGH",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Chiller-B02's coolant level continues to drop, now at 36.5%, while discharge temperature remains high at 38.2\u00b0C, indicating a possible issue with the chiller's cooling system.",
+    "diagnostic_probe": {
+      "test_name": "loop_pressure_decay",
+      "result": "Reservoir dropping 1.8%/min; pressure decay confirmed"
+    },
+    "ground_truth": {
+      "device": "Chiller-B02",
+      "root_cause": "coolant_leak",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    }
+  },
+  {
+    "episode_id": "coolant_leak_occ03",
+    "device": "Chiller-D03",
+    "category": "thermal",
+    "alert": "ALM-901: LOW_COOLANT_LEVEL reported on Chiller-D03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "coolant_level_pct": [
+        90.51,
+        82.63,
+        76.03,
+        68.29,
+        59.78,
+        53.07,
+        46.42,
+        37.5
+      ],
+      "temperature_c": [
+        18.45,
+        20.82,
+        23.3,
+        25.85,
+        28.92,
+        31.33,
+        34.37,
+        36.5
+      ]
+    },
+    "units": {
+      "coolant_level_pct": "%",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Chiller-D03",
+        "code": "ALM-901: LOW_COOLANT_LEVEL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Chiller-D03",
+        "code": "ALM-904: CHILLER_DISCHARGE_HIGH",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Chiller-D03's coolant level is decreasing rapidly, while discharge temperature is increasing. Investigating possible cause of reduced coolant flow.",
+    "diagnostic_probe": {
+      "test_name": "loop_pressure_decay",
+      "result": "Reservoir dropping 1.8%/min; pressure decay confirmed"
+    },
+    "ground_truth": {
+      "device": "Chiller-D03",
+      "root_cause": "coolant_leak",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    }
+  },
+  {
+    "episode_id": "plc_memory_leak_occ01",
+    "device": "PLC-B01",
+    "category": "software",
+    "alert": "ALM-512: PLC_RAM_CRITICAL reported on PLC-B01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "memory_usage_pct": [
+        36.77,
+        43.4,
+        53.45,
+        59.9,
+        69.02,
+        75.56,
+        83.56,
+        92.5
+      ],
+      "scan_cycle_ms": [
+        7.98,
+        24.38,
+        40.31,
+        50.83,
+        67.74,
+        81.11,
+        96.91,
+        110.0
+      ]
+    },
+    "units": {
+      "memory_usage_pct": "%",
+      "scan_cycle_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-B01",
+        "code": "ALM-512: PLC_RAM_CRITICAL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-B01",
+        "code": "ALM-515: SCAN_CYCLE_OVERRUN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "PLC-B01 experiencing memory usage above 90% and increasing scan cycle times, indicating potential performance degradation and possible data handling issues.",
+    "diagnostic_probe": {
+      "test_name": "runtime_heap_dump",
+      "result": "4,120 unfreed Modbus TCP session handles in heap"
+    },
+    "ground_truth": {
+      "device": "PLC-B01",
+      "root_cause": "plc_memory_leak",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    }
+  },
+  {
+    "episode_id": "valve_stuck_closed_occ05",
+    "device": "Valve-D05",
+    "category": "actuator",
+    "alert": "ALM-701: VALVE_POSITION_MISMATCH reported on Valve-D05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "flow_rate_lpm": [
+        53.24,
+        54.62,
+        53.63,
+        53.1,
+        0.35,
+        1.56,
+        0.0,
+        0.0
+      ],
+      "actuator_current_ma": [
+        12.16,
+        12.39,
+        12.27,
+        12.42,
+        19.54,
+        19.54,
+        19.34,
+        19.5
+      ]
+    },
+    "units": {
+      "flow_rate_lpm": "L/min",
+      "actuator_current_ma": "mA"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Valve-D05",
+        "code": "ALM-701: VALVE_POSITION_MISMATCH",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Valve-D05",
+        "code": "ALM-704: ZERO_DOWNSTREAM_FLOW",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Actuator current is at max allowed value, and flow rate is zero. Valve position is not matching expected position, indicating potential issue with valve movement.",
+    "diagnostic_probe": {
+      "test_name": "valve_stroke_test",
+      "result": "Commanded 80% open; feedback stem position stuck at 4%"
+    },
+    "ground_truth": {
+      "device": "Valve-D05",
+      "root_cause": "valve_stuck_closed",
+      "correct_action": "free_actuator_stem_and_recalibrate_positioner"
+    }
+  },
+  {
+    "episode_id": "power_supply_sag_occ01",
+    "device": "PowerNode-A01",
+    "category": "electrical",
+    "alert": "ALM-801: DC_BUS_UNDERVOLTAGE reported on PowerNode-A01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "bus_voltage_v": [
+        24.4,
+        23.53,
+        22.85,
+        21.99,
+        21.42,
+        20.49,
+        19.73,
+        19.1
+      ],
+      "current_draw_a": [
+        4.44,
+        4.81,
+        5.02,
+        5.46,
+        5.73,
+        6.07,
+        6.4,
+        6.7
+      ]
+    },
+    "units": {
+      "bus_voltage_v": "V",
+      "current_draw_a": "A"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PowerNode-A01",
+        "code": "ALM-801: DC_BUS_UNDERVOLTAGE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PowerNode-A01",
+        "code": "ALM-803: BROWNOUT_RESET_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Bus voltage trending downward, current draw increasing. Investigating possible strain on power supply due to rising load demand.",
+    "diagnostic_probe": {
+      "test_name": "power_quality_trace",
+      "result": "24V rail dipping to 18.4V under load switching"
+    },
+    "ground_truth": {
+      "device": "PowerNode-A01",
+      "root_cause": "power_supply_sag",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    }
+  },
+  {
+    "episode_id": "clogged_filter_occ02",
+    "device": "FilterUnit-A02",
+    "category": "hydraulic",
+    "alert": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE reported on FilterUnit-A02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "differential_pressure_bar": [
+        0.27,
+        0.64,
+        0.9,
+        1.24,
+        1.54,
+        1.87,
+        2.17,
+        2.55
+      ],
+      "flow_rate_lpm": [
+        47.87,
+        43.34,
+        40.03,
+        35.69,
+        33.49,
+        28.98,
+        26.27,
+        22.1
+      ]
+    },
+    "units": {
+      "differential_pressure_bar": "bar",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "FilterUnit-A02",
+        "code": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "FilterUnit-A02 is showing a steady increase in differential pressure and decrease in flow rate, indicating a potential issue with its performance over time.",
+    "diagnostic_probe": {
+      "test_name": "dp_transducer_check",
+      "result": "Inlet 6.3 bar vs outlet 3.7 bar across primary mesh"
+    },
+    "ground_truth": {
+      "device": "FilterUnit-A02",
+      "root_cause": "clogged_filter",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    }
+  },
+  {
+    "episode_id": "network_congestion_occ01",
+    "device": "Gateway-A01",
+    "category": "communication",
+    "alert": "ALM-401: TELEMETRY_PACKET_DROP reported on Gateway-A01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "packet_loss_pct": [
+        0.04,
+        3.95,
+        7.5,
+        10.73,
+        15.3,
+        18.73,
+        21.26,
+        25.5
+      ],
+      "latency_ms": [
+        13.85,
+        80.43,
+        145.43,
+        206.42,
+        271.41,
+        341.58,
+        410.97,
+        475.0
+      ]
+    },
+    "units": {
+      "packet_loss_pct": "%",
+      "latency_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Gateway-A01",
+        "code": "ALM-401: TELEMETRY_PACKET_DROP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Gateway-A01",
+        "code": "ALM-403: BROKER_QUEUE_BACKLOG",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Packet loss and latency on Gateway-A01 are increasing, with 25.5% packet loss and 475ms latency. Telemetry packet drops are accumulating, indicating a growing issue with data transmission.",
+    "diagnostic_probe": {
+      "test_name": "network_ping_and_buffer",
+      "result": "TX ring buffer 96% full; burst traffic exceeding bandwidth"
+    },
+    "ground_truth": {
+      "device": "Gateway-A01",
+      "root_cause": "network_congestion",
+      "correct_action": "throttle_polling_rate_and_enable_qos_priority"
+    }
+  },
+  {
+    "episode_id": "coolant_leak_occ04",
+    "device": "Chiller-B04",
+    "category": "thermal",
+    "alert": "ALM-901: LOW_COOLANT_LEVEL reported on Chiller-B04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "coolant_level_pct": [
+        88.26,
+        79.38,
+        71.71,
+        65.73,
+        56.28,
+        51.34,
+        42.09,
+        35.5
+      ],
+      "temperature_c": [
+        19.09,
+        21.95,
+        24.71,
+        27.46,
+        29.41,
+        32.85,
+        35.29,
+        37.8
+      ]
+    },
+    "units": {
+      "coolant_level_pct": "%",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Chiller-B04",
+        "code": "ALM-901: LOW_COOLANT_LEVEL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Chiller-B04",
+        "code": "ALM-904: CHILLER_DISCHARGE_HIGH",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Chiller-B04's coolant level is dropping and temperature is rising, indicating a potential issue with the chiller's ability to maintain efficient heat exchange.",
+    "diagnostic_probe": {
+      "test_name": "loop_pressure_decay",
+      "result": "Reservoir dropping 1.8%/min; pressure decay confirmed"
+    },
+    "ground_truth": {
+      "device": "Chiller-B04",
+      "root_cause": "coolant_leak",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    }
+  },
+  {
+    "episode_id": "misconfigured_threshold_occ01",
+    "device": "PLC-B01",
+    "category": "configuration",
+    "alert": "ALM-501: FALSE_HIGH_PRESSURE_TRIP reported on PLC-B01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "pressure_bar": [
+        5.8,
+        5.91,
+        5.88,
+        5.92,
+        6.02,
+        6.04,
+        6.08,
+        6.15
+      ],
+      "cpu_load_pct": [
+        18.76,
+        20.22,
+        21.05,
+        22.35,
+        23.13,
+        24.26,
+        25.48,
+        26.5
+      ]
+    },
+    "units": {
+      "pressure_bar": "bar",
+      "cpu_load_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-B01",
+        "code": "ALM-501: FALSE_HIGH_PRESSURE_TRIP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-B01",
+        "code": "ALM-509: CONFIG_CHECKSUM_CHANGED",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Pressure reading slowly increasing, CPU load rising. Control logic appears less responsive, potential process instability noted.",
+    "diagnostic_probe": {
+      "test_name": "config_audit",
+      "result": "High-alarm setpoint altered from 7.5 bar to 5.5 bar"
+    },
+    "ground_truth": {
+      "device": "PLC-B01",
+      "root_cause": "misconfigured_threshold",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    }
+  },
+  {
+    "episode_id": "clogged_filter_occ04",
+    "device": "FilterUnit-B04",
+    "category": "hydraulic",
+    "alert": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE reported on FilterUnit-B04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "differential_pressure_bar": [
+        0.16,
+        0.53,
+        0.92,
+        1.23,
+        1.61,
+        1.94,
+        2.16,
+        2.55
+      ],
+      "flow_rate_lpm": [
+        50.58,
+        46.1,
+        42.93,
+        38.65,
+        34.01,
+        29.53,
+        25.3,
+        21.75
+      ]
+    },
+    "units": {
+      "differential_pressure_bar": "bar",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "FilterUnit-B04",
+        "code": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "FilterUnit-B04 is showing signs of reduced capacity, with differential pressure increasing to 2.55 bar and flow rate decreasing to 21.75 lpm. Further investigation is required to determine the cause.",
+    "diagnostic_probe": {
+      "test_name": "dp_transducer_check",
+      "result": "Inlet 6.3 bar vs outlet 3.7 bar across primary mesh"
+    },
+    "ground_truth": {
+      "device": "FilterUnit-B04",
+      "root_cause": "clogged_filter",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    }
+  },
+  {
+    "episode_id": "bearing_wear_occ03",
+    "device": "Motor-A03",
+    "category": "mechanical",
+    "alert": "ALM-101: HIGH_VIBRATION reported on Motor-A03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "vibration_mm_s": [
+        1.66,
+        2.95,
+        4.06,
+        5.12,
+        6.57,
+        7.56,
+        8.59,
+        9.8
+      ],
+      "temperature_c": [
+        55.43,
+        58.9,
+        61.57,
+        63.66,
+        66.4,
+        69.5,
+        72.09,
+        75.4
+      ]
+    },
+    "units": {
+      "vibration_mm_s": "mm/s",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Motor-A03",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Motor-A03",
+        "code": "ALM-104: BEARING_ACOUSTIC_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Motor-A03 is showing increasing vibration levels (9.8 mm/s) and rising temperature (75.4\u00b0C), indicating potential mechanical issues that may impact motor performance if not addressed.",
+    "diagnostic_probe": {
+      "test_name": "vibration_spectrum",
+      "result": "High-frequency outer-race harmonics detected at 3.2 kHz"
+    },
+    "ground_truth": {
+      "device": "Motor-A03",
+      "root_cause": "bearing_wear",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    }
+  },
+  {
+    "episode_id": "loose_wiring_terminal_occ05",
+    "device": "SensorNode-B05",
+    "category": "electrical",
+    "alert": "ALM-310: INTERMITTENT_OPEN_CIRCUIT reported on SensorNode-B05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "signal_noise_mv": [
+        3.24,
+        8.86,
+        14.27,
+        22.65,
+        30.6,
+        36.02,
+        42.49,
+        50.2
+      ],
+      "packet_loss_pct": [
+        0.67,
+        1.98,
+        3.23,
+        4.76,
+        6.06,
+        7.53,
+        8.82,
+        10.5
+      ]
+    },
+    "units": {
+      "signal_noise_mv": "mV",
+      "packet_loss_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "SensorNode-B05",
+        "code": "ALM-310: INTERMITTENT_OPEN_CIRCUIT",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "SensorNode-B05",
+        "code": "ALM-314: CRC_FRAMING_ERRORS",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "SensorNode-B05 experiencing intermittent open circuit and CRC framing errors, with signal noise increasing and packet loss rising to 10.5%. Performance may degrade further if issue persists.",
+    "diagnostic_probe": {
+      "test_name": "continuity_and_ripple_test",
+      "result": "Intermittent impedance spikes on RS-485 terminal B"
+    },
+    "ground_truth": {
+      "device": "SensorNode-B05",
+      "root_cause": "loose_wiring_terminal",
+      "correct_action": "torque_terminal_block_screws_and_secure_shield_ground"
+    }
+  },
+  {
+    "episode_id": "pump_cavitation_occ04",
+    "device": "Pump-C04",
+    "category": "hydraulic",
+    "alert": "ALM-210: LOW_SUCTION_PRESSURE reported on Pump-C04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "suction_pressure_bar": [
+        1.92,
+        1.7,
+        1.57,
+        1.3,
+        1.15,
+        0.9,
+        0.67,
+        0.5
+      ],
+      "vibration_mm_s": [
+        1.22,
+        2.37,
+        3.31,
+        4.08,
+        5.37,
+        6.19,
+        7.18,
+        8.2
+      ]
+    },
+    "units": {
+      "suction_pressure_bar": "bar",
+      "vibration_mm_s": "mm/s"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-C04",
+        "code": "ALM-210: LOW_SUCTION_PRESSURE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-C04",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Suction pressure is low at 0.5 bar and vibration levels are elevated at 8.2 mm/s, indicating potential issues with pump performance and possible fluid handling problems.",
+    "diagnostic_probe": {
+      "test_name": "acoustic_cavitation_scan",
+      "result": "Broadband vapor bubble implosion spikes on inlet side"
+    },
+    "ground_truth": {
+      "device": "Pump-C04",
+      "root_cause": "pump_cavitation",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    }
+  },
+  {
+    "episode_id": "pump_cavitation_occ03",
+    "device": "Pump-B03",
+    "category": "hydraulic",
+    "alert": "ALM-210: LOW_SUCTION_PRESSURE reported on Pump-B03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "suction_pressure_bar": [
+        2.28,
+        2.07,
+        1.81,
+        1.53,
+        1.3,
+        1.03,
+        0.82,
+        0.55
+      ],
+      "vibration_mm_s": [
+        1.07,
+        2.09,
+        3.08,
+        4.14,
+        5.16,
+        6.02,
+        7.29,
+        8.2
+      ]
+    },
+    "units": {
+      "suction_pressure_bar": "bar",
+      "vibration_mm_s": "mm/s"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-B03",
+        "code": "ALM-210: LOW_SUCTION_PRESSURE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-B03",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Low suction pressure and increasing vibration on Pump-B03, suspecting blockage in suction line causing pump to cavitate and vibrate excessively.",
+    "diagnostic_probe": {
+      "test_name": "acoustic_cavitation_scan",
+      "result": "Broadband vapor bubble implosion spikes on inlet side"
+    },
+    "ground_truth": {
+      "device": "Pump-B03",
+      "root_cause": "pump_cavitation",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    }
+  },
+  {
+    "episode_id": "bearing_wear_occ04",
+    "device": "Motor-D04",
+    "category": "mechanical",
+    "alert": "ALM-101: HIGH_VIBRATION reported on Motor-D04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "vibration_mm_s": [
+        1.54,
+        2.55,
+        3.9,
+        5.39,
+        6.33,
+        7.54,
+        8.86,
+        10.2
+      ],
+      "temperature_c": [
+        48.45,
+        52.78,
+        55.66,
+        60.38,
+        63.85,
+        67.91,
+        71.36,
+        75.5
+      ]
+    },
+    "units": {
+      "vibration_mm_s": "mm/s",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Motor-D04",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Motor-D04",
+        "code": "ALM-104: BEARING_ACOUSTIC_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Motor-D04 showing elevated vibration levels (10.2 mm/s) and increasing temperature (75.5\u00b0C). Vibration levels have been trending upward over the past few shifts, indicating potential mechanical issues.",
+    "diagnostic_probe": {
+      "test_name": "vibration_spectrum",
+      "result": "High-frequency outer-race harmonics detected at 3.2 kHz"
+    },
+    "ground_truth": {
+      "device": "Motor-D04",
+      "root_cause": "bearing_wear",
+      "correct_action": "replace_bearings_and_realign_shaft"
+    }
+  },
+  {
+    "episode_id": "pump_cavitation_occ01",
+    "device": "Pump-A01",
+    "category": "hydraulic",
+    "alert": "ALM-210: LOW_SUCTION_PRESSURE reported on Pump-A01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "suction_pressure_bar": [
+        1.9,
+        1.71,
+        1.52,
+        1.29,
+        1.08,
+        0.91,
+        0.64,
+        0.45
+      ],
+      "vibration_mm_s": [
+        1.04,
+        2.2,
+        3.35,
+        4.21,
+        5.38,
+        6.1,
+        7.22,
+        8.2
+      ]
+    },
+    "units": {
+      "suction_pressure_bar": "bar",
+      "vibration_mm_s": "mm/s"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-A01",
+        "code": "ALM-210: LOW_SUCTION_PRESSURE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-A01",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Low suction pressure and increasing vibration levels on Pump-A01, indicating potential mechanical issues. Vibration level at 8.2 mm/s, suction pressure at 0.45 bar.",
+    "diagnostic_probe": {
+      "test_name": "acoustic_cavitation_scan",
+      "result": "Broadband vapor bubble implosion spikes on inlet side"
+    },
+    "ground_truth": {
+      "device": "Pump-A01",
+      "root_cause": "pump_cavitation",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    }
+  },
+  {
+    "episode_id": "power_supply_sag_occ04",
+    "device": "PowerNode-B04",
+    "category": "electrical",
+    "alert": "ALM-801: DC_BUS_UNDERVOLTAGE reported on PowerNode-B04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "bus_voltage_v": [
+        23.96,
+        23.28,
+        22.76,
+        21.91,
+        21.37,
+        20.57,
+        19.83,
+        19.2
+      ],
+      "current_draw_a": [
+        3.83,
+        4.23,
+        4.69,
+        5.14,
+        5.45,
+        5.91,
+        6.3,
+        6.7
+      ]
+    },
+    "units": {
+      "bus_voltage_v": "V",
+      "current_draw_a": "A"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PowerNode-B04",
+        "code": "ALM-801: DC_BUS_UNDERVOLTAGE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PowerNode-B04",
+        "code": "ALM-803: BROWNOUT_RESET_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Bus voltage has been trending lower over the past hour, currently at 19.2V, while current draw has increased to 6.7A. Monitoring for further degradation.",
+    "diagnostic_probe": {
+      "test_name": "power_quality_trace",
+      "result": "24V rail dipping to 18.4V under load switching"
+    },
+    "ground_truth": {
+      "device": "PowerNode-B04",
+      "root_cause": "power_supply_sag",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    }
+  },
+  {
+    "episode_id": "coolant_leak_occ05",
+    "device": "Chiller-C05",
+    "category": "thermal",
+    "alert": "ALM-901: LOW_COOLANT_LEVEL reported on Chiller-C05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "coolant_level_pct": [
+        93.64,
+        84.06,
+        76.68,
+        69.54,
+        60.62,
+        53.97,
+        43.11,
+        35.5
+      ],
+      "temperature_c": [
+        20.46,
+        23.73,
+        25.47,
+        28.4,
+        30.95,
+        33.31,
+        35.25,
+        38.2
+      ]
+    },
+    "units": {
+      "coolant_level_pct": "%",
+      "temperature_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Chiller-C05",
+        "code": "ALM-901: LOW_COOLANT_LEVEL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Chiller-C05",
+        "code": "ALM-904: CHILLER_DISCHARGE_HIGH",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Chiller-C05 is experiencing a gradual decrease in coolant level and a corresponding increase in temperature, indicating a potential issue with the cooling system's ability to maintain a stable operating range.",
+    "diagnostic_probe": {
+      "test_name": "loop_pressure_decay",
+      "result": "Reservoir dropping 1.8%/min; pressure decay confirmed"
+    },
+    "ground_truth": {
+      "device": "Chiller-C05",
+      "root_cause": "coolant_leak",
+      "correct_action": "seal_manifold_fitting_and_refill_coolant_reservoir"
+    }
+  },
+  {
+    "episode_id": "sensor_drift_occ03",
+    "device": "TempSensor-A03",
+    "category": "instrumentation",
+    "alert": "ALM-302: SIGNAL_OFFSET_DEVIATION reported on TempSensor-A03",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "temperature_c": [
+        19.46,
+        24.11,
+        27.28,
+        31.32,
+        34.89,
+        38.1,
+        41.05,
+        45.0
+      ],
+      "ambient_ref_c": [
+        20.79,
+        21.19,
+        21.44,
+        21.79,
+        22.05,
+        22.36,
+        22.68,
+        23.0
+      ]
+    },
+    "units": {
+      "temperature_c": "C",
+      "ambient_ref_c": "C"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "TempSensor-A03",
+        "code": "ALM-302: SIGNAL_OFFSET_DEVIATION",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "Temperature readings on TempSensor-A03 are consistently higher than expected, with a notable increase in deviation from ambient reference over the past few cycles.",
+    "diagnostic_probe": {
+      "test_name": "calibration_loop_check",
+      "result": "Zero-point offset +18.4 C against reference RTD probe"
+    },
+    "ground_truth": {
+      "device": "TempSensor-A03",
+      "root_cause": "sensor_drift",
+      "correct_action": "recalibrate_sensor_and_verify_reference_probe"
+    }
+  },
+  {
+    "episode_id": "pump_cavitation_occ02",
+    "device": "Pump-B02",
+    "category": "hydraulic",
+    "alert": "ALM-210: LOW_SUCTION_PRESSURE reported on Pump-B02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "suction_pressure_bar": [
+        2.26,
+        2.05,
+        1.76,
+        1.54,
+        1.27,
+        1.0,
+        0.77,
+        0.5
+      ],
+      "vibration_mm_s": [
+        0.9,
+        2.07,
+        2.86,
+        3.9,
+        5.22,
+        6.18,
+        7.16,
+        8.2
+      ]
+    },
+    "units": {
+      "suction_pressure_bar": "bar",
+      "vibration_mm_s": "mm/s"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "Pump-B02",
+        "code": "ALM-210: LOW_SUCTION_PRESSURE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "Pump-B02",
+        "code": "ALM-101: HIGH_VIBRATION",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Low suction pressure and increasing vibration on Pump-B02, indicating potential mechanical issues. Recommend further investigation to prevent equipment failure.",
+    "diagnostic_probe": {
+      "test_name": "acoustic_cavitation_scan",
+      "result": "Broadband vapor bubble implosion spikes on inlet side"
+    },
+    "ground_truth": {
+      "device": "Pump-B02",
+      "root_cause": "pump_cavitation",
+      "correct_action": "increase_suction_head_and_bleed_trapped_air"
+    }
+  },
+  {
+    "episode_id": "clogged_filter_occ01",
+    "device": "FilterUnit-D01",
+    "category": "hydraulic",
+    "alert": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE reported on FilterUnit-D01",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "differential_pressure_bar": [
+        0.13,
+        0.4,
+        0.86,
+        1.13,
+        1.58,
+        1.83,
+        2.2,
+        2.55
+      ],
+      "flow_rate_lpm": [
+        49.25,
+        46.47,
+        42.65,
+        38.33,
+        34.26,
+        30.1,
+        25.32,
+        22.0
+      ]
+    },
+    "units": {
+      "differential_pressure_bar": "bar",
+      "flow_rate_lpm": "L/min"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "FilterUnit-D01",
+        "code": "ALM-601: HIGH_DIFFERENTIAL_PRESSURE",
+        "severity": "CRITICAL"
+      }
+    ],
+    "operator_notes": "FilterUnit-D01 showing signs of gradual degradation, with differential pressure increasing and flow rate decreasing over time. Pressure reading at 2.55 bar, flow rate at 22 lpm.",
+    "diagnostic_probe": {
+      "test_name": "dp_transducer_check",
+      "result": "Inlet 6.3 bar vs outlet 3.7 bar across primary mesh"
+    },
+    "ground_truth": {
+      "device": "FilterUnit-D01",
+      "root_cause": "clogged_filter",
+      "correct_action": "isolate_bypass_and_replace_filter_cartridge"
+    }
+  },
+  {
+    "episode_id": "power_supply_sag_occ02",
+    "device": "PowerNode-C02",
+    "category": "electrical",
+    "alert": "ALM-801: DC_BUS_UNDERVOLTAGE reported on PowerNode-C02",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "bus_voltage_v": [
+        23.86,
+        23.2,
+        22.71,
+        21.98,
+        21.08,
+        20.46,
+        19.89,
+        19.1
+      ],
+      "current_draw_a": [
+        4.22,
+        4.53,
+        4.97,
+        5.21,
+        5.68,
+        6.0,
+        6.28,
+        6.7
+      ]
+    },
+    "units": {
+      "bus_voltage_v": "V",
+      "current_draw_a": "A"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PowerNode-C02",
+        "code": "ALM-801: DC_BUS_UNDERVOLTAGE",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PowerNode-C02",
+        "code": "ALM-803: BROWNOUT_RESET_WARN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Bus voltage trending lower and current draw increasing over time, indicating a potential issue with the power supply system's ability to meet demand.",
+    "diagnostic_probe": {
+      "test_name": "power_quality_trace",
+      "result": "24V rail dipping to 18.4V under load switching"
+    },
+    "ground_truth": {
+      "device": "PowerNode-C02",
+      "root_cause": "power_supply_sag",
+      "correct_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank"
+    }
+  },
+  {
+    "episode_id": "misconfigured_threshold_occ05",
+    "device": "PLC-A05",
+    "category": "configuration",
+    "alert": "ALM-501: FALSE_HIGH_PRESSURE_TRIP reported on PLC-A05",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "pressure_bar": [
+        5.99,
+        6.02,
+        6.04,
+        6.09,
+        6.09,
+        6.08,
+        6.13,
+        6.15
+      ],
+      "cpu_load_pct": [
+        20.24,
+        21.79,
+        23.68,
+        25.18,
+        27.14,
+        28.66,
+        30.6,
+        32.5
+      ]
+    },
+    "units": {
+      "pressure_bar": "bar",
+      "cpu_load_pct": "%"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-A05",
+        "code": "ALM-501: FALSE_HIGH_PRESSURE_TRIP",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-A05",
+        "code": "ALM-509: CONFIG_CHECKSUM_CHANGED",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Pressure reading consistently above setpoint (6.0 bar) and CPU load is increasing. Investigating possible calibration issues and code optimization.",
+    "diagnostic_probe": {
+      "test_name": "config_audit",
+      "result": "High-alarm setpoint altered from 7.5 bar to 5.5 bar"
+    },
+    "ground_truth": {
+      "device": "PLC-A05",
+      "root_cause": "misconfigured_threshold",
+      "correct_action": "restore_nominal_alarm_threshold_in_plc_register"
+    }
+  },
+  {
+    "episode_id": "plc_memory_leak_occ04",
+    "device": "PLC-C04",
+    "category": "software",
+    "alert": "ALM-512: PLC_RAM_CRITICAL reported on PLC-C04",
+    "timestamps": [
+      "08:00",
+      "08:05",
+      "08:10",
+      "08:15",
+      "08:20",
+      "08:25",
+      "08:30",
+      "08:35"
+    ],
+    "sensors": {
+      "memory_usage_pct": [
+        43.28,
+        50.64,
+        57.9,
+        65.92,
+        71.22,
+        77.07,
+        85.37,
+        92.1
+      ],
+      "scan_cycle_ms": [
+        6.64,
+        20.96,
+        36.85,
+        50.91,
+        66.18,
+        83.6,
+        98.16,
+        110.5
+      ]
+    },
+    "units": {
+      "memory_usage_pct": "%",
+      "scan_cycle_ms": "ms"
+    },
+    "alarm_logs": [
+      {
+        "timestamp": "08:20",
+        "device": "PLC-C04",
+        "code": "ALM-512: PLC_RAM_CRITICAL",
+        "severity": "CRITICAL"
+      },
+      {
+        "timestamp": "08:30",
+        "device": "PLC-C04",
+        "code": "ALM-515: SCAN_CYCLE_OVERRUN",
+        "severity": "WARNING"
+      }
+    ],
+    "operator_notes": "Memory usage is consistently above 90% and scan cycle time is increasing, indicating a potential issue with system performance and stability.",
+    "diagnostic_probe": {
+      "test_name": "runtime_heap_dump",
+      "result": "4,120 unfreed Modbus TCP session handles in heap"
+    },
+    "ground_truth": {
+      "device": "PLC-C04",
+      "root_cause": "plc_memory_leak",
+      "correct_action": "flush_unclosed_socket_buffers_and_restart_runtime"
+    }
+  }
+]
