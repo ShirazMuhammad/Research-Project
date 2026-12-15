@@ -1,0 +1,110 @@
+{
+  "mode": "M3_vector_store",
+  "embed_model": "nomic-embed-text",
+  "backend": "numpy_cosine",
+  "top_k": 3,
+  "count": 10,
+  "vectors_file": "pilot10_m3_llama3_1_8b_memory_store.npy",
+  "records": [
+    {
+      "episode_id": "loose_wiring_terminal_occ01",
+      "device": "SensorNode-A01",
+      "category": "electrical",
+      "alert": "ALM-310: INTERMITTENT_OPEN_CIRCUIT reported on SensorNode-A01",
+      "operator_notes": "SensorNode-A01 experiencing intermittent connectivity issues with increasing signal noise (70.5mV) and packet loss (10.2%) over time, indicating potential hardware or cabling issues.",
+      "submitted_root_cause": "loose_wiring_terminal",
+      "submitted_action": "torque_terminal_block_screws_and_secure_shield_ground",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "power_supply_sag_occ04",
+      "device": "PowerNode-B04",
+      "category": "electrical",
+      "alert": "ALM-801: DC_BUS_UNDERVOLTAGE reported on PowerNode-B04",
+      "operator_notes": "Bus voltage has been trending lower over the past hour, currently at 19.2V, while current draw has increased to 6.7A. Monitoring for further degradation.",
+      "submitted_root_cause": "power_supply_sag",
+      "submitted_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "loose_wiring_terminal_occ05",
+      "device": "SensorNode-B05",
+      "category": "electrical",
+      "alert": "ALM-310: INTERMITTENT_OPEN_CIRCUIT reported on SensorNode-B05",
+      "operator_notes": "SensorNode-B05 experiencing intermittent open circuit and CRC framing errors, with signal noise increasing and packet loss rising to 10.5%. Performance may degrade further if issue persists.",
+      "submitted_root_cause": "loose_wiring_terminal",
+      "submitted_action": "torque_terminal_block_screws_and_secure_shield_ground",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "misconfigured_threshold_occ05",
+      "device": "PLC-A05",
+      "category": "configuration",
+      "alert": "ALM-501: FALSE_HIGH_PRESSURE_TRIP reported on PLC-A05",
+      "operator_notes": "Pressure reading consistently above setpoint (6.0 bar) and CPU load is increasing. Investigating possible calibration issues and code optimization.",
+      "submitted_root_cause": "misconfigured_threshold",
+      "submitted_action": "restore_nominal_alarm_threshold_in_plc_register",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "network_congestion_occ03",
+      "device": "Gateway-C03",
+      "category": "communication",
+      "alert": "ALM-401: TELEMETRY_PACKET_DROP reported on Gateway-C03",
+      "operator_notes": "Gateway-C03 experiencing packet loss and increased latency, with 27.5% packet loss and 485ms latency. Telemetry transmission issues persist, affecting system performance.",
+      "submitted_root_cause": "network_congestion",
+      "submitted_action": "throttle_polling_rate_and_enable_qos_priority",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "power_supply_sag_occ02",
+      "device": "PowerNode-C02",
+      "category": "electrical",
+      "alert": "ALM-801: DC_BUS_UNDERVOLTAGE reported on PowerNode-C02",
+      "operator_notes": "Bus voltage trending lower and current draw increasing over time, indicating a potential issue with the power supply system's ability to meet demand.",
+      "submitted_root_cause": "power_supply_sag",
+      "submitted_action": "stabilize_dc_bus_and_replace_degraded_capacitor_bank",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "network_congestion_occ01",
+      "device": "Gateway-A01",
+      "category": "communication",
+      "alert": "ALM-401: TELEMETRY_PACKET_DROP reported on Gateway-A01",
+      "operator_notes": "Packet loss and latency on Gateway-A01 are increasing, with 25.5% packet loss and 475ms latency. Telemetry packet drops are accumulating, indicating a growing issue with data transmission.",
+      "submitted_root_cause": "network_congestion",
+      "submitted_action": "throttle_polling_rate_and_enable_qos_priority",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "coolant_leak_occ02",
+      "device": "Chiller-B02",
+      "category": "thermal",
+      "alert": "ALM-901: LOW_COOLANT_LEVEL reported on Chiller-B02",
+      "operator_notes": "Chiller-B02's coolant level continues to drop, now at 36.5%, while discharge temperature remains high at 38.2\u00b0C, indicating a possible issue with the chiller's cooling system.",
+      "submitted_root_cause": "coolant_leak",
+      "submitted_action": "seal_manifold_fitting_and_refill_coolant_reservoir",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "bearing_wear_occ01",
+      "device": "Motor-B01",
+      "category": "mechanical",
+      "alert": "ALM-101: HIGH_VIBRATION reported on Motor-B01",
+      "operator_notes": "Motor-B01 is exhibiting increasing vibration levels and bearing acoustic warnings, indicating potential mechanical issues that require further investigation to prevent equipment failure.",
+      "submitted_root_cause": "bearing_wear",
+      "submitted_action": "replace_bearings_and_realign_shaft",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "sensor_drift_occ02",
+      "device": "TempSensor-A02",
+      "category": "instrumentation",
+      "alert": "ALM-302: SIGNAL_OFFSET_DEVIATION reported on TempSensor-A02",
+      "operator_notes": "Temperature readings from TempSensor-A02 have been consistently higher than expected, with a current reading of 45.5\u00b0C, indicating a potential calibration issue.",
+      "submitted_root_cause": "sensor_drift",
+      "submitted_action": "recalibrate_sensor_and_verify_reference_probe",
+      "outcome": "SOLVED"
+    }
+  ]
+}

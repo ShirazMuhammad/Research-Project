@@ -1,0 +1,204 @@
+{
+  "mode": "M4_experiential_lessons",
+  "model": "llama3.1:8b",
+  "top_k": 3,
+  "total_lessons": 28,
+  "lessons": [
+    {
+      "lesson_id": "L001",
+      "source_ep": "loose_wiring_terminal_occ01",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "Here are 3 concise, generalizable diagnostic rules:"
+    },
+    {
+      "lesson_id": "L002",
+      "source_ep": "loose_wiring_terminal_occ01",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If `ALM-310: INTERMITTENT_OPEN_CIRCUIT` is reported on a device, check the `read_sensor` probe for increasing signal noise (`> 50mV`) and packet loss (`> 5%`) to identify potential hardware or cabling issues."
+    },
+    {
+      "lesson_id": "L003",
+      "source_ep": "loose_wiring_terminal_occ01",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "When troubleshooting intermittent connectivity issues on a SensorNode device, always investigate the wiring terminal connections, specifically looking for loose or insecure connections."
+    },
+    {
+      "lesson_id": "L004",
+      "source_ep": "power_supply_sag_occ04",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If DC_BUS_UNDERVOLTAGE (ALM-801) is reported on a PowerNode-B04, check the bus voltage and current draw for signs of degradation."
+    },
+    {
+      "lesson_id": "L005",
+      "source_ep": "power_supply_sag_occ04",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "When monitoring a PowerNode-B04 and DC bus voltage is trending lower over time, investigate the power supply for potential sag or degradation."
+    },
+    {
+      "lesson_id": "L006",
+      "source_ep": "power_supply_sag_occ04",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If a PowerNode-B04 reports DC_BUS_UNDERVOLTAGE (ALM-801) with increased current draw, replace the degraded capacitor bank and stabilize the DC bus."
+    },
+    {
+      "lesson_id": "L007",
+      "source_ep": "loose_wiring_terminal_occ05",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If ALM-310: INTERMITTENT_OPEN_CIRCUIT is reported on a SensorNode, check the wiring terminal for loose connections."
+    },
+    {
+      "lesson_id": "L008",
+      "source_ep": "loose_wiring_terminal_occ05",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "When experiencing CRC framing errors and packet loss, investigate electrical connections and noise levels."
+    },
+    {
+      "lesson_id": "L009",
+      "source_ep": "loose_wiring_terminal_occ05",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If signal noise is increasing and packet loss exceeds 10%, torque terminal block screws and secure shield ground to resolve the issue."
+    },
+    {
+      "lesson_id": "L010",
+      "source_ep": "misconfigured_threshold_occ05",
+      "category": "configuration",
+      "outcome": "SOLVED",
+      "text": "If `ALM-501: FALSE_HIGH_PRESSURE_TRIP` is reported on a device, check if the pressure reading is consistently above the setpoint and the CPU load is increasing."
+    },
+    {
+      "lesson_id": "L011",
+      "source_ep": "misconfigured_threshold_occ05",
+      "category": "configuration",
+      "outcome": "SOLVED",
+      "text": "If a device is experiencing a high CPU load and a pressure reading is above the setpoint, investigate possible calibration issues and code optimization."
+    },
+    {
+      "lesson_id": "L012",
+      "source_ep": "network_congestion_occ03",
+      "category": "communication",
+      "outcome": "SOLVED",
+      "text": "If TELEMETRY_PACKET_DROP is reported on a Gateway device, check for network congestion by running the 'run_diagnostic' tool with the 'network_congestion' probe."
+    },
+    {
+      "lesson_id": "L013",
+      "source_ep": "network_congestion_occ03",
+      "category": "communication",
+      "outcome": "SOLVED",
+      "text": "If packet loss exceeds 25% and latency exceeds 400ms on a Gateway device, throttle the polling rate and enable QoS priority as a corrective action."
+    },
+    {
+      "lesson_id": "L014",
+      "source_ep": "network_congestion_occ03",
+      "category": "communication",
+      "outcome": "SOLVED",
+      "text": "When investigating packet loss and latency issues on a Gateway device, always search the manual for relevant configuration settings and check for any recent changes to the network infrastructure."
+    },
+    {
+      "lesson_id": "L015",
+      "source_ep": "power_supply_sag_occ02",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If ALM-801: DC_BUS_UNDERVOLTAGE is reported on a PowerNode-C device, check the bus voltage trend and current draw to identify a potential power supply sag issue."
+    },
+    {
+      "lesson_id": "L016",
+      "source_ep": "power_supply_sag_occ02",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "When a power supply sag is suspected, run the 'run_diagnostic' tool to identify the root cause, which may be a degraded capacitor bank."
+    },
+    {
+      "lesson_id": "L017",
+      "source_ep": "power_supply_sag_occ02",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If a degraded capacitor bank is identified, submit a diagnosis with action 'stabilize_dc_bus_and_replace_degraded_capacitor_bank' to resolve the issue."
+    },
+    {
+      "lesson_id": "L018",
+      "source_ep": "network_congestion_occ01",
+      "category": "communication",
+      "outcome": "FAILED",
+      "text": "If TELEMETRY_PACKET_DROP is reported on a device, check for packet loss and latency exceeding 20% and 200ms, respectively."
+    },
+    {
+      "lesson_id": "L019",
+      "source_ep": "network_congestion_occ01",
+      "category": "communication",
+      "outcome": "FAILED",
+      "text": "If packet loss and latency on a device are increasing, run the 'run_diagnostic' tool to identify potential causes."
+    },
+    {
+      "lesson_id": "L020",
+      "source_ep": "network_congestion_occ01",
+      "category": "communication",
+      "outcome": "FAILED",
+      "text": "If telemetry packet drops are accumulating, throttle the polling rate and enable Quality of Service (QoS) priority on the affected device."
+    },
+    {
+      "lesson_id": "L021",
+      "source_ep": "coolant_leak_occ02",
+      "category": "thermal",
+      "outcome": "SOLVED",
+      "text": "If `ALM-901: LOW_COOLANT_LEVEL` is reported on a thermal device, check the discharge temperature to determine if the cooling system is functioning correctly."
+    },
+    {
+      "lesson_id": "L022",
+      "source_ep": "coolant_leak_occ02",
+      "category": "thermal",
+      "outcome": "SOLVED",
+      "text": "If the coolant level continues to drop on a thermal device, investigate the chiller's cooling system for potential leaks or blockages."
+    },
+    {
+      "lesson_id": "L023",
+      "source_ep": "bearing_wear_occ01",
+      "category": "mechanical",
+      "outcome": "SOLVED",
+      "text": "If HIGH_VIBRATION (ALM-101) is reported on a mechanical device, investigate bearing wear as the root cause."
+    },
+    {
+      "lesson_id": "L024",
+      "source_ep": "bearing_wear_occ01",
+      "category": "mechanical",
+      "outcome": "SOLVED",
+      "text": "Run the 'read_sensor' diagnostic probe to check for bearing acoustic warnings on mechanical devices with increasing vibration levels."
+    },
+    {
+      "lesson_id": "L025",
+      "source_ep": "bearing_wear_occ01",
+      "category": "mechanical",
+      "outcome": "SOLVED",
+      "text": "Replace bearings and realign shafts as the canonical action for mechanical devices with confirmed bearing wear."
+    },
+    {
+      "lesson_id": "L026",
+      "source_ep": "sensor_drift_occ02",
+      "category": "instrumentation",
+      "outcome": "SOLVED",
+      "text": "If ALM-302: SIGNAL_OFFSET_DEVIATION is reported on a TempSensor, check for sensor drift by comparing its readings to a reference probe's readings."
+    },
+    {
+      "lesson_id": "L027",
+      "source_ep": "sensor_drift_occ02",
+      "category": "instrumentation",
+      "outcome": "SOLVED",
+      "text": "When a TempSensor consistently reports higher readings than expected, investigate calibration issues by recalibrating the sensor and verifying the reference probe."
+    },
+    {
+      "lesson_id": "L028",
+      "source_ep": "sensor_drift_occ02",
+      "category": "instrumentation",
+      "outcome": "SOLVED",
+      "text": "For TempSensor-A02, if the current reading is higher than expected, run a diagnostic to identify and resolve the root cause, which may be a sensor drift or calibration issue."
+    }
+  ]
+}

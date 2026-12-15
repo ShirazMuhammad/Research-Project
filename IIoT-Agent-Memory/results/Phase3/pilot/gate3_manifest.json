@@ -1,0 +1,31 @@
+{
+  "gate": "Gate 3",
+  "phase": "Phase 3: add memory",
+  "requirement": "All 5 conditions (M0, M1, M2, M3, M4) run on at least one model on 10 pilot episodes",
+  "status": "PASSED",
+  "generated_by": "src/Phase3/Runner/compare_pilot10_models.py",
+  "dataset": "episodes_60_order_1.json",
+  "pilot_episodes": 10,
+  "conditions_verified": [
+    "M0_no_memory",
+    "M1_sliding_window",
+    "M2_running_summary",
+    "M3_vector_store",
+    "M4_experiential_lessons"
+  ],
+  "models_completed": [
+    "llama3.1:8b",
+    "qwen3:8b",
+    "mistral:7b"
+  ],
+  "total_pilot_runs": 15,
+  "artifacts": {
+    "comparison_csv": "results/Phase3/pilot/comparison/pilot10_three_model_comparison.csv",
+    "comparison_json": "results/Phase3/pilot/comparison/pilot10_three_model_comparison.json",
+    "model_summaries": {
+      "llama3.1:8b": "results/Phase3/pilot/llama3_1_8b/pilot10_summary_report.json",
+      "qwen3:8b": "results/Phase3/pilot/qwen3_8b/pilot10_summary_report.json",
+      "mistral:7b": "results/Phase3/pilot/mistral_7b/pilot10_summary_report.json"
+    }
+  }
+}

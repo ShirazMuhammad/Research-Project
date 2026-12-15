@@ -1,0 +1,73 @@
+{
+  "run_label": "pilot10_m2_llama3_1_8b",
+  "total_episodes": 10,
+  "overall_solve_rate_pct": 100.0,
+  "solved_episodes": 10,
+  "device_accuracy_pct": 100.0,
+  "root_cause_accuracy_pct": 100.0,
+  "action_accuracy_pct": 100.0,
+  "mean_partial_score": 1.0,
+  "on_time_submission_rate_pct": 100.0,
+  "manual_usage_rate_pct": 100.0,
+  "diagnostic_probe_rate_pct": 100.0,
+  "avg_tool_calls_per_episode": 5.0,
+  "failure_modes": {},
+  "per_fault_breakdown": {
+    "loose_wiring_terminal": {
+      "total": 2,
+      "solved": 2,
+      "root_cause_correct": 2,
+      "action_correct": 2,
+      "solve_rate_pct": 100.0
+    },
+    "power_supply_sag": {
+      "total": 2,
+      "solved": 2,
+      "root_cause_correct": 2,
+      "action_correct": 2,
+      "solve_rate_pct": 100.0
+    },
+    "misconfigured_threshold": {
+      "total": 1,
+      "solved": 1,
+      "root_cause_correct": 1,
+      "action_correct": 1,
+      "solve_rate_pct": 100.0
+    },
+    "network_congestion": {
+      "total": 2,
+      "solved": 2,
+      "root_cause_correct": 2,
+      "action_correct": 2,
+      "solve_rate_pct": 100.0
+    },
+    "coolant_leak": {
+      "total": 1,
+      "solved": 1,
+      "root_cause_correct": 1,
+      "action_correct": 1,
+      "solve_rate_pct": 100.0
+    },
+    "bearing_wear": {
+      "total": 1,
+      "solved": 1,
+      "root_cause_correct": 1,
+      "action_correct": 1,
+      "solve_rate_pct": 100.0
+    },
+    "sensor_drift": {
+      "total": 1,
+      "solved": 1,
+      "root_cause_correct": 1,
+      "action_correct": 1,
+      "solve_rate_pct": 100.0
+    }
+  },
+  "model": "llama3.1:8b",
+  "mode": "M2_running_summary",
+  "memory_key": "M2",
+  "dataset": "episodes_60_order_1.json",
+  "total_tokens": 80535,
+  "total_elapsed_sec": 980.38,
+  "memory_store_file": "pilot10_m2_llama3_1_8b_memory_store.json"
+}

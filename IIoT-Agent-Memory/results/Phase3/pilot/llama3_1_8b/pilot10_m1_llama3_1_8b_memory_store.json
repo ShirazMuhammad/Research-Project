@@ -1,0 +1,34 @@
+{
+  "mode": "M1_sliding_window",
+  "window_size": 3,
+  "count": 3,
+  "episodes": [
+    {
+      "episode_id": "coolant_leak_occ02",
+      "device": "Chiller-B02",
+      "category": "thermal",
+      "alert": "ALM-901: LOW_COOLANT_LEVEL reported on Chiller-B02",
+      "submitted_root_cause": "coolant_leak",
+      "submitted_action": "seal_manifold_fitting_and_refill_coolant_reservoir",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "bearing_wear_occ01",
+      "device": "Motor-B01",
+      "category": "mechanical",
+      "alert": "ALM-101: HIGH_VIBRATION reported on Motor-B01",
+      "submitted_root_cause": "bearing_wear",
+      "submitted_action": "replace_bearings_and_realign_shaft",
+      "outcome": "SOLVED"
+    },
+    {
+      "episode_id": "sensor_drift_occ02",
+      "device": "TempSensor-A02",
+      "category": "instrumentation",
+      "alert": "ALM-302: SIGNAL_OFFSET_DEVIATION reported on TempSensor-A02",
+      "submitted_root_cause": "sensor_drift",
+      "submitted_action": "recalibrate_sensor_and_verify_reference_probe",
+      "outcome": "SOLVED"
+    }
+  ]
+}

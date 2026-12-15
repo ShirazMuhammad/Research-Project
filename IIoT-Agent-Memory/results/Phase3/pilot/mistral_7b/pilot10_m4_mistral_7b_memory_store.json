@@ -1,0 +1,211 @@
+{
+  "mode": "M4_experiential_lessons",
+  "model": "mistral:7b",
+  "top_k": 3,
+  "total_lessons": 29,
+  "lessons": [
+    {
+      "lesson_id": "L001",
+      "source_ep": "loose_wiring_terminal_occ01",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 1: If ALM-310: INTERMITTENT_OPEN_CIRCUIT is reported and there is increasing signal noise and packet loss over time on a device, check the cabling and connections for loose wiring."
+    },
+    {
+      "lesson_id": "L002",
+      "source_ep": "loose_wiring_terminal_occ01",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 2: If ALM-310: INTERMITTENT_OPEN_CIRCUIT is reported and the device is experiencing intermittent connectivity issues, run a diagnostic test to confirm loose wiring as the root cause."
+    },
+    {
+      "lesson_id": "L003",
+      "source_ep": "loose_wiring_terminal_occ01",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 3: If corrective action for ALM-310: INTERMITTENT_OPEN_CIRCUIT fails, consider replacing the affected device's cabling or connections to resolve the issue."
+    },
+    {
+      "lesson_id": "L004",
+      "source_ep": "power_supply_sag_occ04",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 1: If ALM-801: DC_BUS_UNDERVOLTAGE is reported and the bus voltage is trending lower while current draw has increased, check the power supply capacity of PowerNode-B04. [get_alarm_log, read_sensor, search_manual]"
+    },
+    {
+      "lesson_id": "L005",
+      "source_ep": "power_supply_sag_occ04",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 2: If ALM-801: DC_BUS_UNDERVOLTAGE persists, investigate the power distribution system for potential issues or overloads. [get_alarm_log, read_sensor, get_alarm_log]"
+    },
+    {
+      "lesson_id": "L006",
+      "source_ep": "power_supply_sag_occ04",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 3: If Rule 1 and Rule 2 do not provide a solution, consider a potential fault in the power supply unit's regulation system. [get_alarm_log, read_sensor, search_manual, get_alarm_log]"
+    },
+    {
+      "lesson_id": "L007",
+      "source_ep": "loose_wiring_terminal_occ05",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 1: If INTERMITTENT_OPEN_CIRCUIT (ALM-310) and CRC framing errors are reported along with increasing signal noise and packet loss, suspect loose wiring as the root cause."
+    },
+    {
+      "lesson_id": "L008",
+      "source_ep": "loose_wiring_terminal_occ05",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 2: If SensorNode-B05 is experiencing intermittent open circuit and CRC framing errors, check the wiring connections for loose terminals."
+    },
+    {
+      "lesson_id": "L009",
+      "source_ep": "loose_wiring_terminal_occ05",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 3: If packet loss exceeds 10.5% and CRC framing errors are present, consider loose wiring as a potential issue in the electrical system."
+    },
+    {
+      "lesson_id": "L010",
+      "source_ep": "misconfigured_threshold_occ05",
+      "category": "configuration",
+      "outcome": "FAILED",
+      "text": "Rule 1: If ALM-501: FALSE_HIGH_PRESSURE_TRIP is reported and the pressure reading consistently exceeds the setpoint, check the sensor calibration (calibration_issue)."
+    },
+    {
+      "lesson_id": "L011",
+      "source_ep": "misconfigured_threshold_occ05",
+      "category": "configuration",
+      "outcome": "FAILED",
+      "text": "Rule 2: If ALM-501: FALSE_HIGH_PRESSURE_TRIP is reported and CPU load is increasing, investigate potential code optimization issues (code_optimization_needed)."
+    },
+    {
+      "lesson_id": "L012",
+      "source_ep": "misconfigured_threshold_occ05",
+      "category": "configuration",
+      "outcome": "FAILED",
+      "text": "Rule 3: If ALM-501: FALSE_HIGH_PRESSURE_TRIP is reported, check the PLC-A05 configuration for possible misconfigured thresholds (misconfigured_threshold_occ05)."
+    },
+    {
+      "lesson_id": "L013",
+      "source_ep": "network_congestion_occ03",
+      "category": "communication",
+      "outcome": "FAILED",
+      "text": "Rule 1: If ALM-401: TELEMETRY_PACKET_DROP is reported on a device (e.g., Gateway-C03), check the packet loss percentage. If it exceeds a threshold (e.g., 25%), suspect network congestion as the root cause. [packet_loss_percentage > 25]"
+    },
+    {
+      "lesson_id": "L014",
+      "source_ep": "network_congestion_occ03",
+      "category": "communication",
+      "outcome": "FAILED",
+      "text": "Rule 2: If ALM-401: TELEMETRY_PACKET_DROP is reported on a device (e.g., Gateway-C03), measure the latency. If it is significantly higher than the normal value (e.g., 485ms), suspect network congestion as the root cause. [latency > 485ms]"
+    },
+    {
+      "lesson_id": "L015",
+      "source_ep": "network_congestion_occ03",
+      "category": "communication",
+      "outcome": "FAILED",
+      "text": "Rule 3: If ALM-401: TELEMETRY_PACKET_DROP persists on a device (e.g., Gateway-C03), affecting system performance, consider network optimization or upgrading as the action to resolve the issue. [network_optimization or network_upgrade]"
+    },
+    {
+      "lesson_id": "L016",
+      "source_ep": "power_supply_sag_occ02",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 1: If ALM-801: DC_BUS_UNDERVOLTAGE is reported and the bus voltage is trending lower while current draw is increasing, check the power supply system's capacity to meet demand (get_alarm_log, read_sensor, read_sensor)."
+    },
+    {
+      "lesson_id": "L017",
+      "source_ep": "power_supply_sag_occ02",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 2: If Rule 1 findings indicate an issue, search the manual for power supply system capacity and load management settings (search_manual)."
+    },
+    {
+      "lesson_id": "L018",
+      "source_ep": "power_supply_sag_occ02",
+      "category": "electrical",
+      "outcome": "FAILED",
+      "text": "Rule 3: If the power supply system's capacity is insufficient, consider upgrading or replacing the power supply system (canonical_action_tokens: ['upgrade_power_supply', 'replace_power_supply'])"
+    },
+    {
+      "lesson_id": "L019",
+      "source_ep": "network_congestion_occ01",
+      "category": "communication",
+      "outcome": "FAILED",
+      "text": "Rule 1: If ALM-401: TELEMETRY_PACKET_DROP is reported on a device and packet loss and latency are increasing, check network congestion on the device's connection."
+    },
+    {
+      "lesson_id": "L020",
+      "source_ep": "network_congestion_occ01",
+      "category": "communication",
+      "outcome": "FAILED",
+      "text": "Rule 2: If L013_Rule_1 action for network congestion mitigation fails, investigate potential issues with the network equipment or infrastructure."
+    },
+    {
+      "lesson_id": "L021",
+      "source_ep": "network_congestion_occ01",
+      "category": "communication",
+      "outcome": "FAILED",
+      "text": "Rule 3: If network congestion persists after mitigation, consider upgrading the network bandwidth or optimizing data transmission protocols."
+    },
+    {
+      "lesson_id": "L022",
+      "source_ep": "coolant_leak_occ02",
+      "category": "thermal",
+      "outcome": "FAILED",
+      "text": "Rule 1: If ALM-901: LOW_COOLANT_LEVEL is reported and the coolant level continues to drop, while discharge temperature remains high, check the chiller's cooling system components for leaks (snake_case: chiller_cooling_system_leak)."
+    },
+    {
+      "lesson_id": "L023",
+      "source_ep": "coolant_leak_occ02",
+      "category": "thermal",
+      "outcome": "FAILED",
+      "text": "Rule 2: If ALM-901: LOW_COOLANT_LEVEL is reported and the coolant level continues to drop, check the chiller's coolant pump for malfunctions (snake_case: chiller_coolant_pump_malfunction)."
+    },
+    {
+      "lesson_id": "L024",
+      "source_ep": "bearing_wear_occ01",
+      "category": "mechanical",
+      "outcome": "FAILED",
+      "text": "Rule 1: If ALM-101: HIGH_VIBRATION is reported on a mechanical device (e.g., Motor-B01) and bearing acoustic warnings are present, investigate potential bearing wear as the root cause."
+    },
+    {
+      "lesson_id": "L025",
+      "source_ep": "bearing_wear_occ01",
+      "category": "mechanical",
+      "outcome": "FAILED",
+      "text": "Rule 2: If get_alarm_log shows an increasing trend in vibration levels, consider bearing_wear as a possible root cause."
+    },
+    {
+      "lesson_id": "L026",
+      "source_ep": "bearing_wear_occ01",
+      "category": "mechanical",
+      "outcome": "FAILED",
+      "text": "Rule 3: If replace_bearing action does not resolve the issue (FAILED outcome), check the installed bearing for proper fit and alignment before replacing again."
+    },
+    {
+      "lesson_id": "L027",
+      "source_ep": "sensor_drift_occ02",
+      "category": "instrumentation",
+      "outcome": "FAILED",
+      "text": "Rule 1: If ALM-302: SIGNAL_OFFSET_DEVIATION is reported on a device and the temperature readings are consistently higher than expected, consider a potential calibration issue. (root_cause: calibration_issue)"
+    },
+    {
+      "lesson_id": "L028",
+      "source_ep": "sensor_drift_occ02",
+      "category": "instrumentation",
+      "outcome": "FAILED",
+      "text": "Rule 2: If the temperature readings from a device remain high after a recalibration attempt, investigate the possibility of sensor drift. (root_cause: sensor_drift)"
+    },
+    {
+      "lesson_id": "L029",
+      "source_ep": "sensor_drift_occ02",
+      "category": "instrumentation",
+      "outcome": "FAILED",
+      "text": "Rule 3: If the device's temperature readings are consistently higher than expected and the calibration and sensor drift checks fail, consider investigating the sensor's accuracy against known temperature standards. (root_cause: sensor_accuracy_issue)"
+    }
+  ]
+}

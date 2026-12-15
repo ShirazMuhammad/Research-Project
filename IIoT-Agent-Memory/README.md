@@ -3,13 +3,13 @@
 **Author:** Muhammad Shiraz (Master 2 IoT, UFR-STGI, Université Marie et Louis Pasteur)  
 **Supervisor:** Dr. Nancy Awad  
 **Repository:** [IIoT-Agent-Memory](https://github.com/ShirazMuhammad/Research-Project/tree/main/IIoT-Agent-Memory)  
-**Status:** Phase 1 (Gate 1) & Phase 2 (Gate 2) Complete — Ready for Phase 3 Memory Experiments
+**Status:** Phase 1 (Gate 1), Phase 2 (Gate 2), & Phase 3 (Gate 3) Complete — Ready for Phase 4 Full 60-Episode Experiments
 
 ---
 
 ## Project Overview
 
-This repository implements an offline multi-agent simulation testbed and reproducible evaluation benchmark for studying how memory architectures (**M0** stateless baseline, **M1** episodic/reflective memory, **M2** structured experiential memory) impact local open-weight Large Language Model (LLM) agents diagnosing Industrial Internet of Things (IIoT) faults.
+This repository implements an offline multi-agent simulation testbed and reproducible evaluation benchmark for studying how memory architectures (**M0** stateless baseline, **M1** sliding window, **M2** running summary, **M3** vector store, and **M4** experiential lessons) impact local open-weight Large Language Model (LLM) agents (`llama3.1:8b`, `qwen3:8b`, and `mistral:7b`) diagnosing Industrial Internet of Things (IIoT) faults.
 
 ---
 
@@ -25,25 +25,48 @@ IIoT-Agent-Memory/
 │   ├── Validator Agent/                     # Audited episodes and per-model validation reports
 │   └── Frozen Dataset/
 │       ├── episodes_60_base.json            # Master frozen 60-episode benchmark (12 faults x 5 occurrences)
-│       ├── episodes_60_order_1.json         # Deterministic shuffled sequence 1 (for Phase 3 memory runs)
-│       ├── episodes_60_order_2.json         # Deterministic shuffled sequence 2 (for Phase 3 memory runs)
-│       ├── episodes_60_order_3.json         # Deterministic shuffled sequence 3 (for Phase 3 memory runs)
+│       ├── episodes_60_order_1.json         # Deterministic shuffled sequence 1 (for Phase 3/4 memory runs)
+│       ├── episodes_60_order_2.json         # Deterministic shuffled sequence 2 (for Phase 3/4 memory runs)
+│       ├── episodes_60_order_3.json         # Deterministic shuffled sequence 3 (for Phase 3/4 memory runs)
 │       ├── frozen_dataset_validation_report.json
 │       └── Maintenance_manual.md            # Troubleshooting manual covering all 12 fault classes
+├── docs/                                    # Project specifications and reference notes
+├── Reports/                                 # Phase 1, Phase 2, and Phase 3 milestone reports (LaTeX & PDF)
 ├── src/
 │   ├── Phase1/                              # Single-tool check & Gate 1 minimal 2-tool ReAct loop
-│   └── Phase2/
-│       ├── Fault designer agent/            # Scenario generation scripts (Llama-3.1-8B, Mistral-7B, Qwen3-8B)
-│       ├── Sensor agent/                    # Telemetry & alarm synthesis scripts
-│       ├── Validator Agent/                 # Physical consistency & schema audit script (p2_validator.py)
-│       ├── Frozen Dataset/                  # Dataset assembly, 3x shuffling, and manual verification
-│       ├── Environment/                     # 5 diagnostic tools, automatic scorer, and JSONL logger
-│       ├── Baselines/                       # M0 (no-memory) evaluation runners & comparison script
-│       └── Gate2/                           # Gate 2 dataset freeze & cryptographic audit script
+│   ├── Phase2/
+│   │   ├── Fault designer agent/            # Scenario generation scripts (Llama-3.1-8B, Mistral-7B, Qwen3-8B)
+│   │   ├── Sensor agent/                    # Telemetry & alarm synthesis scripts
+│   │   ├── Validator Agent/                 # Physical consistency & schema audit script (p2_validator.py)
+│   │   ├── Frozen Dataset/                  # Dataset assembly, 3x shuffling, and manual verification
+│   │   ├── Environment/                     # 5 diagnostic tools, automatic scorer, and JSONL logger
+│   │   ├── Baselines/                       # M0 (no-memory) evaluation runners & comparison script
+│   │   └── Gate2/                           # Gate 2 dataset freeze & cryptographic audit script
+│   └── Phase3/
+│       ├── Memory/
+│       │   ├── base_memory.py               # Shared memory interface, retrieval logging, and persistence
+│       │   ├── m0_none.py                   # M0: Stateless zero-memory baseline
+│       │   ├── m1_sliding_window.py         # M1: Sliding window of the last 3 episodes
+│       │   ├── m2_running_summary.py        # M2: Running summary (~300 words) updated across episodes
+│       │   ├── m3_vector_store.py           # M3: Vector store (nomic-embed-text, top-3 retrieval)
+│       │   └── m4_experiential_lessons.py   # M4: Experiential lessons (1-3/episode, deduplicated, top-3)
+│       └── Runner/
+│           ├── p3_episode_runner.py         # Shared Phase 3 episode runner & memory integration
+│           ├── p3_pilot_10_llama3_1_8b.py   # 10-episode pilot runner (M0-M4) for llama3.1:8b
+│           ├── p3_pilot_10_mistral_7b.py    # 10-episode pilot runner (M0-M4) for mistral:7b
+│           ├── p3_pilot_10_qwen3_8b.py      # 10-episode pilot runner (M0-M4) for qwen3:8b
+│           └── compare_pilot10_models.py    # Cross-model comparison aggregator & Gate 3 manifest generator
 ├── results/
 │   ├── Phase1/                              # Gate 1 ReAct traces and model comparison tables
-│   └── Phase2/
-│       ├── baseline/                        # M0 *_stream.jsonl, *_summary.json, m0_baseline_comparison.csv
-│       └── Gate2/                           # Read-only frozen snapshot & gate2_manifest.json
+│   ├── Phase2/
+│   │   ├── baseline/                        # M0 *_stream.jsonl, *_summary.json, m0_baseline_comparison.csv
+│   │   └── Gate2/                           # Read-only frozen snapshot & gate2_manifest.json
+│   └── Phase3/
+│       └── pilot/
+│           ├── comparison/                  # pilot10_three_model_comparison.csv & .json
+│           ├── llama3_1_8b/                 # pilot10_summary_report.json, *_stream.jsonl, *_memory_store.*
+│           ├── mistral_7b/                  # pilot10_summary_report.json, *_stream.jsonl, *_memory_store.*
+│           ├── qwen3_8b/                    # pilot10_summary_report.json, *_stream.jsonl, *_memory_store.*
+│           └── gate3_manifest.json          # Gate 3 verification certificate (PASSED)
 ├── models.md                                # Locked Ollama model identifiers and quantizations
 └── README.md

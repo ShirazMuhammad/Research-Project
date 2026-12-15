@@ -1,0 +1,204 @@
+{
+  "mode": "M4_experiential_lessons",
+  "model": "qwen3:8b",
+  "top_k": 3,
+  "total_lessons": 28,
+  "lessons": [
+    {
+      "lesson_id": "L001",
+      "source_ep": "loose_wiring_terminal_occ01",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If ALM-310: INTERMITTENT_OPEN_CIRCUIT is reported on a device with increasing signal noise and packet loss, check the 'terminal_block_screws' and 'shield_ground_connection' using diagnostic probe 'loose_wiring_terminal' and apply action 'torque_terminal_block_screws_and_secure_shield_ground'."
+    },
+    {
+      "lesson_id": "L002",
+      "source_ep": "loose_wiring_terminal_occ01",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "For devices experiencing intermittent connectivity with rising signal noise and packet loss, verify the 'terminal_block_screws' and 'shield_ground_connection' with probe 'loose_wiring_terminal' and resolve with action 'torque_terminal_block_screws_and_secure_shield_ground'."
+    },
+    {
+      "lesson_id": "L003",
+      "source_ep": "loose_wiring_terminal_occ01",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "When ALM-310: INTERMITTENT_OPEN_CIRCUIT occurs alongside increasing signal noise and packet loss, use diagnostic probe 'loose_wiring_terminal' to identify 'loose_wiring_terminal' and apply action 'torque_terminal_block_screws_and_secure_shield_ground'."
+    },
+    {
+      "lesson_id": "L004",
+      "source_ep": "power_supply_sag_occ04",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If ALM-801: DC_BUS_UNDERVOLTAGE occurs on a PowerNode device with trending lower bus voltage and increased current draw, check the power_supply_sag root_cause and stabilize_dc_bus_and_replace_degraded_capacitor_bank."
+    },
+    {
+      "lesson_id": "L005",
+      "source_ep": "power_supply_sag_occ04",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "When DC_BUS_UNDERVOLTAGE is reported with bus voltage below 20V and current draw above 6A, investigate power_supply_sag using diagnostic_probe:dc_bus_voltage and diagnostic_probe:current_draw."
+    },
+    {
+      "lesson_id": "L006",
+      "source_ep": "power_supply_sag_occ04",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "For ALM-801: DC_BUS_UNDERVOLTAGE with voltage trending down and current increasing, apply stabilize_dc_bus_and_replace_degraded_capacitor_bank action to address power_supply_sag."
+    },
+    {
+      "lesson_id": "L007",
+      "source_ep": "loose_wiring_terminal_occ05",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "For devices experiencing intermittent open circuit and rising packet loss, use diagnostic probe 'loose_wiring_terminal_occ05' to identify 'loose_wiring_terminal' as the root_cause, and apply action 'torque_terminal_block_screws_and_secure_shield_ground'."
+    },
+    {
+      "lesson_id": "L008",
+      "source_ep": "loose_wiring_terminal_occ05",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "When ALM-310: INTERMITTENT_OPEN_CIRCUIT is accompanied by signal noise and CRC errors, investigate 'terminal_block_screws' and 'shield_ground_connection' with probe 'loose_wiring_terminal_occ05', root_cause 'loose_wiring_terminal', and take action 'torque_terminal_block_screws_and_secure_shield_ground'."
+    },
+    {
+      "lesson_id": "L009",
+      "source_ep": "misconfigured_threshold_occ05",
+      "category": "configuration",
+      "outcome": "SOLVED",
+      "text": "If ALM-501: FALSE_HIGH_PRESSURE_TRIP is reported on a device with pressure readings consistently above the setpoint (e.g., 6.0 bar), check the misconfigured_threshold_occ05 alarm code and verify the PLC register for the pressure threshold using the diagnostic probe 'read_sensor'."
+    },
+    {
+      "lesson_id": "L010",
+      "source_ep": "misconfigured_threshold_occ05",
+      "category": "configuration",
+      "outcome": "SOLVED",
+      "text": "When a device shows increasing CPU load and pressure readings persistently above the setpoint, investigate misconfigured_threshold_occ05 and consider restoring nominal alarm thresholds in the PLC register."
+    },
+    {
+      "lesson_id": "L011",
+      "source_ep": "misconfigured_threshold_occ05",
+      "category": "configuration",
+      "outcome": "SOLVED",
+      "text": "For devices experiencing FALSE_HIGH_PRESSURE_TRIP with pressure values exceeding setpoints, use the 'run_diagnostic' tool to identify misconfigured_threshold_occ05 and apply the action 'restore_nominal_alarm_threshold_in_plc_register'."
+    },
+    {
+      "lesson_id": "L012",
+      "source_ep": "network_congestion_occ03",
+      "category": "communication",
+      "outcome": "SOLVED",
+      "text": "If ALM-401: TELEMETRY_PACKET_DROP is reported on a Gateway with >25% packet loss and >400ms latency, diagnose network_congestion and throttle_polling_rate_and_enable_qos_priority."
+    },
+    {
+      "lesson_id": "L013",
+      "source_ep": "network_congestion_occ03",
+      "category": "communication",
+      "outcome": "SOLVED",
+      "text": "When telemetry transmission issues persist on a Gateway with high packet loss and latency, check for network_congestion using diagnostic probe network_congestion_probe."
+    },
+    {
+      "lesson_id": "L014",
+      "source_ep": "network_congestion_occ03",
+      "category": "communication",
+      "outcome": "SOLVED",
+      "text": "For ALM-401: TELEMETRY_PACKET_DROP with confirmed network_congestion, the canonical action is throttle_polling_rate_and_enable_qos_priority to resolve packet loss and latency."
+    },
+    {
+      "lesson_id": "L015",
+      "source_ep": "power_supply_sag_occ02",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "If ALM-801: DC_BUS_UNDERVOLTAGE occurs on a PowerNode-C02 with trending lower bus voltage and increasing current draw, check the power_supply_sag diagnostic probe and address power_supply_sag root_cause by stabilizing the DC bus and replacing the degraded capacitor_bank."
+    },
+    {
+      "lesson_id": "L016",
+      "source_ep": "power_supply_sag_occ02",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "When ALM-801: DC_BUS_UNDERVOLTAGE is reported on a PowerNode-C02 and sensor data shows decreasing voltage with rising current, run the run_diagnostic tool to confirm power_supply_sag as the root_cause and take action to stabilize_dc_bus_and_replace_degraded_capacitor_bank."
+    },
+    {
+      "lesson_id": "L017",
+      "source_ep": "power_supply_sag_occ02",
+      "category": "electrical",
+      "outcome": "SOLVED",
+      "text": "For ALM-801: DC_BUS_UNDERVOLTAGE on PowerNode-C02 with voltage sag and current increase, use the search_manual tool to identify power_supply_sag as the root_cause and apply the stabilize_dc_bus_and_replace_degraded_capacitor_bank action."
+    },
+    {
+      "lesson_id": "L018",
+      "source_ep": "network_congestion_occ01",
+      "category": "communication",
+      "outcome": "SOLVED",
+      "text": "When telemetry packet drops accumulate on a device, use read_sensor and run_diagnostic to confirm network_congestion as the root_cause."
+    },
+    {
+      "lesson_id": "L019",
+      "source_ep": "network_congestion_occ01",
+      "category": "communication",
+      "outcome": "SOLVED",
+      "text": "For ALM-401: TELEMETRY_PACKET_DROP with high latency and packet loss, apply throttle_polling_rate_and_enable_qos_priority to mitigate network_congestion."
+    },
+    {
+      "lesson_id": "L020",
+      "source_ep": "coolant_leak_occ02",
+      "category": "thermal",
+      "outcome": "SOLVED",
+      "text": "If ALM-901: LOW_COOLANT_LEVEL is reported on a chiller and coolant level continues to drop while discharge temperature remains high, check the coolant_leak using diagnostic_probe: coolant_level_trend and root_cause: coolant_leak, then take action: seal_manifold_fitting_and_refill_coolant_reservoir."
+    },
+    {
+      "lesson_id": "L021",
+      "source_ep": "coolant_leak_occ02",
+      "category": "thermal",
+      "outcome": "SOLVED",
+      "text": "When a chiller's coolant level drops below 40% and discharge temperature remains elevated, use diagnostic_probe: coolant_level_trend to identify coolant_leak as the root_cause and apply action: seal_manifold_fitting_and_refill_coolant_reservoir."
+    },
+    {
+      "lesson_id": "L022",
+      "source_ep": "coolant_leak_occ02",
+      "category": "thermal",
+      "outcome": "SOLVED",
+      "text": "For a chiller reporting ALM-901: LOW_COOLANT_LEVEL with persistent low coolant levels and high discharge temperature, run diagnostic_probe: coolant_level_trend to confirm coolant_leak and execute action: seal_manifold_fitting_and_refill_coolant_reservoir."
+    },
+    {
+      "lesson_id": "L023",
+      "source_ep": "bearing_wear_occ01",
+      "category": "mechanical",
+      "outcome": "SOLVED",
+      "text": "If ALM-101: HIGH_VIBRATION is reported on a mechanical device and vibration levels are increasing with bearing acoustic warnings, check the 'bearing_condition' diagnostic probe and consider 'bearing_wear' as the root_cause, then take the action 'replace_bearings_and_realign_shaft'."
+    },
+    {
+      "lesson_id": "L024",
+      "source_ep": "bearing_wear_occ01",
+      "category": "mechanical",
+      "outcome": "SOLVED",
+      "text": "When a mechanical device shows increasing vibration and acoustic bearing warnings, use the 'run_diagnostic' tool to confirm 'bearing_wear' as the root_cause and execute 'replace_bearings_and_realign_shaft' as the corrective action."
+    },
+    {
+      "lesson_id": "L025",
+      "source_ep": "bearing_wear_occ01",
+      "category": "mechanical",
+      "outcome": "SOLVED",
+      "text": "For devices with ALM-101: HIGH_VIBRATION and increasing vibration, if 'bearing_condition' diagnostic probe indicates wear, the root_cause is 'bearing_wear' and the recommended action is 'replace_bearings_and_realign_shaft'."
+    },
+    {
+      "lesson_id": "L026",
+      "source_ep": "sensor_drift_occ02",
+      "category": "instrumentation",
+      "outcome": "SOLVED",
+      "text": "If ALM-302: SIGNAL_OFFSET_DEVIATION is reported on a temperature sensor and the current reading is consistently higher than expected, check the sensor's calibration using the 'read_sensor' tool and diagnose with 'run_diagnostic', then root_cause is sensor_drift and action is recalibrate_sensor_and_verify_reference_probe."
+    },
+    {
+      "lesson_id": "L027",
+      "source_ep": "sensor_drift_occ02",
+      "category": "instrumentation",
+      "outcome": "SOLVED",
+      "text": "When a temperature sensor shows a persistent offset deviation (ALM-302) and the reading is consistently off, use the 'search_manual' tool to verify calibration procedures and apply the 'recalibrate_sensor_and_verify_reference_probe' action for the root_cause sensor_drift."
+    },
+    {
+      "lesson_id": "L028",
+      "source_ep": "sensor_drift_occ02",
+      "category": "instrumentation",
+      "outcome": "SOLVED",
+      "text": "For a temperature sensor with ALM-302: SIGNAL_OFFSET_DEVIATION and readings consistently higher than expected, the root_cause is sensor_drift and the canonical action is recalibrate_sensor_and_verify_reference_probe."
+    }
+  ]
+}
